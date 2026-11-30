@@ -1,14 +1,29 @@
 import {createRoot} from 'react-dom/client';
 import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
+import {ErrorBoundary} from './components/ErrorBoundary';
 import {LanguageProvider} from './i18n';
 import './index.css';
 
-// Register PWA service worker for offline recipe access
-registerSW({immediate: true});
+// Safely register PWA service worker without ever blocking app mount
+try {
+  registerSW({
+    immediate: true,
+    onRegisterError(error) {
+      console.warn('Service worker registration skipped:', error);
+    },
+  });
+} catch (error) {
+  console.warn('Service worker initialization skipped:', error);
+}
 
-createRoot(document.getElementById('root')!).render(
-  <LanguageProvider>
-    <App />
-  </LanguageProvider>
-);
+const rootEl = document.getElementById('root');
+if (rootEl) {
+  createRoot(rootEl).render(
+    <ErrorBoundary>
+      <LanguageProvider>
+        <App />
+      </LanguageProvider>
+    </ErrorBoundary>
+  );
+}
