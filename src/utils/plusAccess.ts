@@ -32,11 +32,11 @@ function readEnvString(key: 'VITE_VIP_CODE'): string {
   }
 }
 
-export const STRIPE_CHECKOUT_URL = 'https://stripe.com';
+export const STRIPE_CHECKOUT_URL = 'https://buy.stripe.com/9B64gB0hP95OgA394fasg05';
 
 /**
  * Returns the Stripe checkout URL.
- * Always goes straight to https://stripe.com.
+ * Always goes straight to https://buy.stripe.com/9B64gB0hP95OgA394fasg05.
  */
 export function getSafeStripeCheckoutUrl(): string {
   return STRIPE_CHECKOUT_URL;
