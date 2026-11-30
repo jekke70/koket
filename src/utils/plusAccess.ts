@@ -34,17 +34,21 @@ function readEnvString(key: 'VITE_STRIPE_KOKET_URL' | 'VITE_VIP_CODE'): string {
 
 /**
  * Validates and returns the configured Stripe Payment Link URL.
- * Only permits safe https:// URLs.
+ * Defaults to "https://stripe.com" if not configured.
  */
-export function getSafeStripeCheckoutUrl(): string | null {
-  const raw = readEnvString('VITE_STRIPE_KOKET_URL');
-  if (!raw) return null;
+export function getSafeStripeCheckoutUrl(): string {
+  const raw =
+    (import.meta.env?.VITE_STRIPE_KOKET_URL as string | undefined)?.trim() ||
+    readEnvString('VITE_STRIPE_KOKET_URL') ||
+    'https://stripe.com';
   try {
     const parsed = new URL(raw);
-    if (parsed.protocol !== 'https:') return null;
-    return parsed.toString();
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return 'https://stripe.com';
   } catch {
-    return null;
+    return 'https://stripe.com';
   }
 }
 

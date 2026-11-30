@@ -49,15 +49,15 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
   const [showVipForm, setShowVipForm] = useState(false);
   const [vipInput, setVipInput] = useState('');
   const [vipError, setVipError] = useState<string | null>(null);
-  const [stripeNotice, setStripeNotice] = useState(false);
 
-  const stripeUrl = getSafeStripeCheckoutUrl();
+  const stripeUrl =
+    (import.meta.env.VITE_STRIPE_KOKET_URL as string | undefined)?.trim() ||
+    getSafeStripeCheckoutUrl();
 
   useEffect(() => {
     if (!open) return;
     setVipInput('');
     setVipError(null);
-    setStripeNotice(false);
     setShowVipForm(false);
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -272,33 +272,16 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
 
               {/* Primary Checkout CTA */}
               <div className="space-y-2.5 pt-1">
-                {stripeUrl ? (
-                  <a
-                    href={stripeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full min-h-[54px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#d97706] hover:bg-[#b45309] active:scale-[0.99] text-white px-5 py-3.5 text-base font-bold shadow-md transition-all text-center"
-                  >
-                    <Sparkles className="w-5 h-5 shrink-0" aria-hidden="true" />
-                    <span>{t.plusCtaBtn}</span>
-                    <ExternalLink className="w-4 h-4 shrink-0 opacity-85" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setStripeNotice(true)}
-                    className="w-full min-h-[54px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#d97706] hover:bg-[#b45309] active:scale-[0.99] text-white px-5 py-3.5 text-base font-bold shadow-md transition-all cursor-pointer text-center"
-                  >
-                    <Sparkles className="w-5 h-5 shrink-0" aria-hidden="true" />
-                    <span>{t.plusCtaBtn}</span>
-                  </button>
-                )}
-
-                {stripeNotice && (
-                  <p className="rounded-xl bg-[#f5f0e6] border border-[#ddd2bc] px-3.5 py-2.5 text-xs text-[#5c5342] text-center">
-                    {t.plusStripeMissingNotice}
-                  </p>
-                )}
+                <a
+                  href={stripeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[54px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#d97706] hover:bg-[#b45309] active:scale-[0.99] text-white px-5 py-3.5 text-base font-bold shadow-md transition-all text-center"
+                >
+                  <Sparkles className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <span>{t.plusCtaBtn}</span>
+                  <ExternalLink className="w-4 h-4 shrink-0 opacity-85" aria-hidden="true" />
+                </a>
 
                 <p className="flex items-center justify-center gap-1.5 text-xs text-[#645a48] text-center">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#2d5a3c] shrink-0" aria-hidden="true" />
