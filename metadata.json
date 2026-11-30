@@ -1,0 +1,6 @@
+{
+  "name": "Crazy Camper: Campingköket",
+  "description": "Svensk receptsamling och måltidsplanerare för husbil, plåtis, husvagn & tält — prova 8 utvalda campingrecept och alla bonustips gratis eller lås upp alla 44 recept med Campingköket Plus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

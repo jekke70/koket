@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-forest-950: #132218;
+  --color-forest-900: #1b3022;
+  --color-forest-800: #23402d;
+  --color-forest-700: #2d5a3c;
+  --color-forest-600: #386e4a;
+  --color-paper-50: #fdfbf7;
+  --color-paper-100: #f5f0e6;
+  --color-paper-200: #ebe3d3;
+  --color-paper-300: #ddd2bc;
+  --color-amber-brand: #d97706;
+  --color-amber-hover: #b45309;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #f5f0e6;
+    color: #1f2922;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #d97706;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1b3022 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
