@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import {Recipe} from '../types';
 import {CATEGORY_META} from '../utils/recipeUtils';
-import {getSafeStripeCheckoutUrl, verifyVipCode} from '../utils/plusAccess';
+import {STRIPE_CHECKOUT_URL, verifyVipCode} from '../utils/plusAccess';
 import {getLocalizedTimeLabel, useI18n} from '../i18n';
 import {LEGAL_CONTENT, LegalTab} from '../i18n/legal';
 import {RecipeImage} from './RecipeImage';
@@ -50,9 +50,7 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
   const [vipInput, setVipInput] = useState('');
   const [vipError, setVipError] = useState<string | null>(null);
 
-  const stripeUrl =
-    (import.meta.env.VITE_STRIPE_KOKET_URL as string | undefined)?.trim() ||
-    getSafeStripeCheckoutUrl();
+  const stripeUrl = STRIPE_CHECKOUT_URL;
 
   useEffect(() => {
     if (!open) return;

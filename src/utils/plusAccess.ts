@@ -22,7 +22,7 @@ export function isRecipeFree(recipe: Recipe): boolean {
   return FREE_RECIPE_IDS.has(recipe.id);
 }
 
-function readEnvString(key: 'VITE_STRIPE_KOKET_URL' | 'VITE_VIP_CODE'): string {
+function readEnvString(key: 'VITE_VIP_CODE'): string {
   try {
     const env = import.meta?.env as Record<string, unknown> | undefined;
     const val = env?.[key];
@@ -32,24 +32,14 @@ function readEnvString(key: 'VITE_STRIPE_KOKET_URL' | 'VITE_VIP_CODE'): string {
   }
 }
 
+export const STRIPE_CHECKOUT_URL = 'https://stripe.com';
+
 /**
- * Validates and returns the configured Stripe Payment Link URL.
- * Defaults to "https://stripe.com" if not configured.
+ * Returns the Stripe checkout URL.
+ * Always goes straight to https://stripe.com.
  */
 export function getSafeStripeCheckoutUrl(): string {
-  const raw =
-    (import.meta.env?.VITE_STRIPE_KOKET_URL as string | undefined)?.trim() ||
-    readEnvString('VITE_STRIPE_KOKET_URL') ||
-    'https://stripe.com';
-  try {
-    const parsed = new URL(raw);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-      return parsed.toString();
-    }
-    return 'https://stripe.com';
-  } catch {
-    return 'https://stripe.com';
-  }
+  return STRIPE_CHECKOUT_URL;
 }
 
 export type VipErrorCode = 'not_configured' | 'empty' | 'invalid';

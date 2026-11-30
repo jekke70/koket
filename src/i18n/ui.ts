@@ -408,7 +408,7 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusBenefit4Note: '(Gäller vid start av nytt Campsite Swe Pro-abonnemang)',
     plusCtaBtn: 'Lås upp Campingköket Plus – 49 kr',
     plusStripeMissingNotice:
-      'Betallänken (VITE_STRIPE_KOKET_URL) är inte konfigurerad ännu. Lägg in din Stripe Payment Link i miljövariablerna för att aktivera direktköp.',
+      'Betallänken till Stripe öppnas i ett nytt fönster.',
     plusTrustNote: 'Engångsbetalning via Stripe · Låses upp direkt efter betalning',
     plusHaveVipCode: 'Har du en värdekod?',
     plusVipPlaceholder: 'Ange din värdekod',
@@ -633,7 +633,7 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusBenefit4Note: '(Valid upon starting a new Campsite Swe Pro subscription)',
     plusCtaBtn: 'Unlock Camping Kitchen Plus – ~4,99 € (49 SEK)',
     plusStripeMissingNotice:
-      'The checkout link (VITE_STRIPE_KOKET_URL) is not configured yet. Add your Stripe Payment Link in environment variables to enable checkout.',
+      'The checkout link to Stripe opens in a new tab.',
     plusTrustNote: 'One-time payment via Stripe · Unlocks immediately after payment',
     plusHaveVipCode: 'Have a voucher code?',
     plusVipPlaceholder: 'Enter your voucher code',
@@ -858,7 +858,7 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusBenefit4Note: '(Gilt bei Abschluss eines neuen Campsite Swe Pro-Abonnements)',
     plusCtaBtn: 'Campingküche Plus freischalten – ~4,99 € (49 SEK)',
     plusStripeMissingNotice:
-      'Der Zahlungslink (VITE_STRIPE_KOKET_URL) ist noch nicht konfiguriert. Hinterlege deinen Stripe Payment Link in den Umgebungsvariablen.',
+      'Der Zahlungslink zu Stripe öffnet sich in einem neuen Fenster.',
     plusTrustNote: 'Einmalzahlung über Stripe · Sofort nach Zahlung freigeschaltet',
     plusHaveVipCode: 'Hast du einen Gutscheincode?',
     plusVipPlaceholder: 'Gutscheincode eingeben',
@@ -1083,7 +1083,7 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusBenefit4Note: '(Geldig bij het starten van een nieuw Campsite Swe Pro-abonnement)',
     plusCtaBtn: 'Ontgrendel Campingkeuken Plus – ~4,99 € (49 SEK)',
     plusStripeMissingNotice:
-      'De betaallink (VITE_STRIPE_KOKET_URL) is nog niet ingesteld. Voeg je Stripe Payment Link toe in de omgevingsvariabelen.',
+      'De betaallink naar Stripe opent in een nieuw tabblad.',
     plusTrustNote: 'Eenmalige betaling via Stripe · Direct ontgrendeld na betaling',
     plusHaveVipCode: 'Heb je een waardecode?',
     plusVipPlaceholder: 'Vul je waardecode in',
@@ -1308,7 +1308,7 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusBenefit4Note: '(Valable pour toute nouvelle souscription à un abonnement Campsite Swe Pro)',
     plusCtaBtn: 'Débloquer Cuisine Camping Plus – ~4,99 € (49 SEK)',
     plusStripeMissingNotice:
-      'Le lien de paiement (VITE_STRIPE_KOKET_URL) n’est pas encore configuré dans les variables d’environnement.',
+      'Le lien de paiement Stripe s’ouvre dans un nouvel onglet.',
     plusTrustNote: 'Paiement unique via Stripe · Déblocage immédiat après paiement',
     plusHaveVipCode: 'Vous avez un code cadeau ?',
     plusVipPlaceholder: 'Saisissez votre code',
@@ -1533,7 +1533,7 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusBenefit4Note: '(Valido all’attivazione di un nuovo abbonamento Campsite Swe Pro)',
     plusCtaBtn: 'Sblocca Cucina da Campeggio Plus – ~4,99 € (49 SEK)',
     plusStripeMissingNotice:
-      'Il link di pagamento (VITE_STRIPE_KOKET_URL) non è ancora configurato nelle variabili d’ambiente.',
+      'Il link di pagamento di Stripe si apre in una nuova finestra.',
     plusTrustNote: 'Pagamento unico tramite Stripe · Sblocco immediato dopo il pagamento',
     plusHaveVipCode: 'Hai un codice promozionale?',
     plusVipPlaceholder: 'Inserisci il tuo codice',
@@ -1758,7 +1758,7 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusBenefit4Note: '(Válido al iniciar una nueva suscripción a Campsite Swe Pro)',
     plusCtaBtn: 'Desbloquear Cocina Camper Plus – ~4,99 € (49 SEK)',
     plusStripeMissingNotice:
-      'El enlace de pago (VITE_STRIPE_KOKET_URL) aún no está configurado en las variables de entorno.',
+      'El enlace de pago de Stripe se abre en una nueva pestaña.',
     plusTrustNote: 'Pago único con Stripe · Se desbloquea al instante tras pagar',
     plusHaveVipCode: '¿Tienes un código promocional?',
     plusVipPlaceholder: 'Introduce tu código',
