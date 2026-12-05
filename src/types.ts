@@ -60,6 +60,8 @@ export interface ShoppingItem {
   sources: string[];
 }
 
+export type AppPricingType = 'free' | 'free_plus';
+
 export interface CrazyCamperApp {
   id: number;
   emoji: string;
@@ -68,4 +70,5 @@ export interface CrazyCamperApp {
   url: string;
   description: string;
   isCurrent?: boolean;
+  pricingType: AppPricingType;
 }

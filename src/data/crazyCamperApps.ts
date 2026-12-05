@@ -8,6 +8,7 @@ export const CRAZY_CAMPER_APPS: CrazyCamperApp[] = [
     domain: 'app.crazycamper.org',
     url: 'https://app.crazycamper.org',
     description: 'Hitta tusentals svenska ställplatser, campingar & tömningsstationer.',
+    pricingType: 'free_plus',
   },
   {
     id: 2,
@@ -17,6 +18,7 @@ export const CRAZY_CAMPER_APPS: CrazyCamperApp[] = [
     url: 'https://koket.crazycamper.org',
     description: 'Smarta recept för Omnia-ugn, gasolspis & grill på resan.',
     isCurrent: true,
+    pricingType: 'free_plus',
   },
   {
     id: 3,
@@ -25,6 +27,7 @@ export const CRAZY_CAMPER_APPS: CrazyCamperApp[] = [
     domain: 'resedagbok.crazycamper.org',
     url: 'https://resedagbok.crazycamper.org',
     description: 'Logga dina campingresor, platser, mil & minnen på en egen resekarta.',
+    pricingType: 'free_plus',
   },
   {
     id: 4,
@@ -33,6 +36,7 @@ export const CRAZY_CAMPER_APPS: CrazyCamperApp[] = [
     domain: 'batteri.crazycamper.org',
     url: 'https://batteri.crazycamper.org',
     description: 'Räkna ut hur många dygn batteri, solceller & gasol räcker utan elstolpe.',
+    pricingType: 'free',
   },
   {
     id: 5,
@@ -41,6 +45,7 @@ export const CRAZY_CAMPER_APPS: CrazyCamperApp[] = [
     domain: 'lastvikt.crazycamper.org',
     url: 'https://lastvikt.crazycamper.org',
     description: 'Räkna ut exakt lastvikt i husbil, plåtis och husvagn.',
+    pricingType: 'free',
   },
   {
     id: 6,
@@ -49,6 +54,7 @@ export const CRAZY_CAMPER_APPS: CrazyCamperApp[] = [
     domain: 'slumpa.crazycamper.org',
     url: 'https://slumpa.crazycamper.org',
     description: 'Snurra fram helgens perfekta campingmål med live-väder.',
+    pricingType: 'free',
   },
   {
     id: 7,
@@ -57,6 +63,7 @@ export const CRAZY_CAMPER_APPS: CrazyCamperApp[] = [
     domain: 'quiz.crazycamper.org',
     url: 'https://quiz.crazycamper.org',
     description: '550+ frågor på 7 språk & månadstävling.',
+    pricingType: 'free_plus',
   },
   {
     id: 8,
@@ -65,6 +72,7 @@ export const CRAZY_CAMPER_APPS: CrazyCamperApp[] = [
     domain: 'campingchefen.crazycamper.org',
     url: 'https://campingchefen.crazycamper.org',
     description: 'Bygg och driv svenska campingplatser i ett mysigt tycoon-spel.',
+    pricingType: 'free_plus',
   },
   {
     id: 9,
@@ -73,6 +81,7 @@ export const CRAZY_CAMPER_APPS: CrazyCamperApp[] = [
     domain: 'packnsurvive.crazycamper.org',
     url: 'https://packnsurvive.crazycamper.org',
     description: 'Pussla ihop packningen i husbilen och klara vägäventyr.',
+    pricingType: 'free_plus',
   },
   {
     id: 10,
@@ -82,5 +91,15 @@ export const CRAZY_CAMPER_APPS: CrazyCamperApp[] = [
     url: 'https://campingcheck.crazycamper.org',
     description:
       'Smarta avfärds- & ankomstkontroller till och från camping/ställplats och Camping-slalom.',
+    pricingType: 'free',
+  },
+  {
+    id: 11,
+    emoji: '🐶',
+    name: 'Hund på Camping-guiden',
+    domain: 'hund.crazycamper.org',
+    url: 'https://hund.crazycamper.org',
+    description: 'Bästa tipsen, packlistor & regler för att campa och resa tryggt med hund.',
+    pricingType: 'free',
   },
 ];

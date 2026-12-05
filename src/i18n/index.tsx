@@ -26,16 +26,83 @@ const RECIPE_TRANSLATIONS: Record<NonSwedishLang, RecipeTranslationMap> = {
 
 const VALID_LANGS = new Set<LangCode>(LANGUAGES.map((l) => l.code));
 
-function readStoredLanguage(): LangCode {
-  try {
-    const saved = window.localStorage.getItem(LANG_STORAGE_KEY) as LangCode | null;
-    if (saved && VALID_LANGS.has(saved)) {
-      return saved;
+function isSupportedLang(code: string | null | undefined): code is LangCode {
+  if (!code) return false;
+  return VALID_LANGS.has(code.toLowerCase().trim() as LangCode);
+}
+
+/**
+ * Automatic language detection at startup (in exact priority order):
+ * 1) URL parameter ?lang= (e.g. ?lang=de)
+ * 2) Saved language in localStorage
+ * 3) User's browser language (navigator.language / navigator.languages) matched against 7 supported languages
+ * 4) English (en) as automatic fallback for all other languages
+ */
+export function detectInitialLanguage(): LangCode {
+  // 1) URL parameter ?lang=
+  if (typeof window !== 'undefined' && window.location) {
+    try {
+      const searchParams = new URLSearchParams(window.location.search);
+      const urlLang = searchParams.get('lang')?.toLowerCase().trim();
+      if (isSupportedLang(urlLang)) {
+        return urlLang;
+      }
+    } catch {
+      // ignore URL parsing errors
     }
-  } catch {
-    // ignore storage errors
   }
-  return 'sv';
+
+  // 2) Saved language in localStorage
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      const saved = window.localStorage.getItem(LANG_STORAGE_KEY)?.toLowerCase().trim();
+      if (isSupportedLang(saved)) {
+        return saved;
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  // 3) User's browser language (navigator.language / navigator.languages)
+  if (typeof navigator !== 'undefined') {
+    try {
+      const candidates: string[] = [];
+      if (Array.isArray(navigator.languages)) {
+        candidates.push(...navigator.languages);
+      }
+      if (navigator.language) {
+        candidates.push(navigator.language);
+      }
+
+      for (const raw of candidates) {
+        if (!raw) continue;
+        const base = raw.split('-')[0].toLowerCase().trim();
+        if (isSupportedLang(base)) {
+          return base;
+        }
+      }
+    } catch {
+      // ignore navigator errors
+    }
+  }
+
+  // 4) English (en) as automatic fallback for all other languages
+  return 'en';
+}
+
+/**
+ * Builds an outgoing URL to crazycamper.org or sister apps with ?lang=<currentLang> appended.
+ */
+export function buildCrazyCamperUrl(rawUrl: string, lang: LangCode): string {
+  try {
+    const url = new URL(rawUrl);
+    url.searchParams.set('lang', lang);
+    return url.toString();
+  } catch {
+    const separator = rawUrl.includes('?') ? '&' : '?';
+    return `${rawUrl}${separator}lang=${encodeURIComponent(lang)}`;
+  }
 }
 
 export function localizeRecipe(recipe: Recipe, lang: LangCode): Recipe {
@@ -103,7 +170,7 @@ const LanguageContext = createContext<LanguageContextValue>({
 });
 
 export const LanguageProvider: React.FC<{children: React.ReactNode}> = ({children}) => {
-  const [lang, setLangState] = useState<LangCode>(readStoredLanguage);
+  const [lang, setLangState] = useState<LangCode>(detectInitialLanguage);
 
   const setLang = (next: LangCode) => {
     if (!VALID_LANGS.has(next)) return;

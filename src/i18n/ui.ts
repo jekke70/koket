@@ -154,6 +154,8 @@ export interface UIStrings {
   appsTitle: string;
   appsSubtitle: string;
   appsYouAreHere: string;
+  priceTag100Free: string;
+  priceTagFreePlus: string;
 
   // Plus Upgrade Modal
   plusPriceDisplay: string;
@@ -380,9 +382,11 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     installAndroidBody:
       'Öppna webbläsarens meny (⋮ uppe till höger) och välj Installera app eller Lägg till på startskärmen.',
 
-    appsTitle: '🎪 Crazy Camper – Alla 10 appar & spel',
+    appsTitle: '🎪 Crazy Camper-familjen – Appar & spel',
     appsSubtitle: 'Smarta verktyg och spel för husbil, plåtis, husvagn & tält.',
     appsYouAreHere: 'Du är här',
+    priceTag100Free: '100 % Gratis',
+    priceTagFreePlus: 'Gratis + Tillval',
 
     plusPriceDisplay: '49 kr',
     plusKickerActive: 'Plus Aktivt',
@@ -605,9 +609,11 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     installAndroidBody:
       'Open your browser menu (⋮ top right) and choose Install app or Add to Home screen.',
 
-    appsTitle: '🎪 Crazy Camper – All 10 Apps & Games',
+    appsTitle: '🎪 The Crazy Camper Family – Apps & Games',
     appsSubtitle: 'Smart tools and cozy games for motorhomes, campervans, caravans & tents.',
     appsYouAreHere: 'You are here',
+    priceTag100Free: '100% Free',
+    priceTagFreePlus: 'Free + Add-ons',
 
     plusPriceDisplay: '~4,99 € (49 SEK)',
     plusKickerActive: 'Plus Active',
@@ -830,9 +836,11 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     installAndroidBody:
       'Öffne das Browsermenü (⋮ oben rechts) und wähle App installieren oder Zum Startbildschirm hinzufügen.',
 
-    appsTitle: '🎪 Crazy Camper – Alle 10 Apps & Spiele',
+    appsTitle: '🎪 Die Crazy Camper-Familie – Apps & Spiele',
     appsSubtitle: 'Clevere Tools und gemütliche Spiele für Wohnmobil, Kastenwagen, Wohnwagen & Zelt.',
     appsYouAreHere: 'Du bist hier',
+    priceTag100Free: '100 % Kostenlos',
+    priceTagFreePlus: 'Kostenlos + Extras',
 
     plusPriceDisplay: '~4,99 € (49 SEK)',
     plusKickerActive: 'Plus Aktiv',
@@ -1055,9 +1063,11 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     installAndroidBody:
       'Open het browsermenu (⋮ rechtsboven) en kies App installeren of Toevoegen aan startscherm.',
 
-    appsTitle: '🎪 Crazy Camper – Alle 10 Apps & Spellen',
+    appsTitle: '🎪 De Crazy Camper-familie – Apps & Games',
     appsSubtitle: 'Handige tools en gezellige spellen voor camper, buscamper, caravan & tent.',
     appsYouAreHere: 'Je bent hier',
+    priceTag100Free: '100% Gratis',
+    priceTagFreePlus: 'Gratis + Extra’s',
 
     plusPriceDisplay: '~4,99 € (49 SEK)',
     plusKickerActive: 'Plus Actief',
@@ -1280,9 +1290,11 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     installAndroidBody:
       'Ouvrez le menu du navigateur (⋮ en haut à droite) et choisissez Installer l’application ou Ajouter à l’écran d’accueil.',
 
-    appsTitle: '🎪 Crazy Camper – Les 10 Apps & Jeux',
+    appsTitle: '🎪 La famille Crazy Camper – Apps & Jeux',
     appsSubtitle: 'Outils malins et jeux chaleureux pour camping-car, van, caravane & tente.',
     appsYouAreHere: 'Vous êtes ici',
+    priceTag100Free: '100 % Gratuit',
+    priceTagFreePlus: 'Gratuit + Options',
 
     plusPriceDisplay: '~4,99 € (49 SEK)',
     plusKickerActive: 'Plus Actif',
@@ -1505,9 +1517,11 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     installAndroidBody:
       'Apri il menu del browser (⋮ in alto a destra) e seleziona Installa app o Aggiungi a schermata Home.',
 
-    appsTitle: '🎪 Crazy Camper – Tutte le 10 App e Giochi',
+    appsTitle: '🎪 La famiglia Crazy Camper – App & Giochi',
     appsSubtitle: 'Strumenti furbi e giochi rilassanti per camper, van, roulotte e tenda.',
     appsYouAreHere: 'Sei qui',
+    priceTag100Free: '100% Gratis',
+    priceTagFreePlus: 'Gratis + Extra',
 
     plusPriceDisplay: '~4,99 € (49 SEK)',
     plusKickerActive: 'Plus Attivo',
@@ -1730,9 +1744,11 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     installAndroidBody:
       'Abre el menú del navegador (⋮ arriba a la derecha) y elige Instalar aplicación o Añadir a la pantalla de inicio.',
 
-    appsTitle: '🎪 Crazy Camper – Las 10 Apps y Juegos',
+    appsTitle: '🎪 La familia Crazy Camper – Apps y Juegos',
     appsSubtitle: 'Herramientas prácticas y juegos acogedores para autocaravana, camper, caravana y tienda.',
     appsYouAreHere: 'Estás aquí',
+    priceTag100Free: '100 % Gratis',
+    priceTagFreePlus: 'Gratis + Extras',
 
     plusPriceDisplay: '~4,99 € (49 SEK)',
     plusKickerActive: 'Plus Activo',

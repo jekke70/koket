@@ -399,6 +399,11 @@ export const APPS_TRANSLATIONS: Record<
       description:
         'Smart departure & arrival checks to and from campsites/pitches and Camping Slalom.',
     },
+    11: {
+      name: 'Dog Camping Guide',
+      description:
+        'Top tips, packing lists & rules for camping and traveling safely with your dog.',
+    },
   },
   de: {
     1: {name: 'Campsite Swe', description: 'Finde tausende schwedische Stellplätze, Campingplätze & Entsorgungsstationen.'},
@@ -414,6 +419,11 @@ export const APPS_TRANSLATIONS: Record<
       name: 'CampingCheck',
       description:
         'Smarte Abfahrts- & Ankunftschecks für Camping- & Stellplätze sowie Camping-Slalom.',
+    },
+    11: {
+      name: 'Camping mit Hund – Ratgeber',
+      description:
+        'Die besten Tipps, Packlisten & Regeln für entspanntes und sicheres Campen mit Hund.',
     },
   },
   nl: {
@@ -431,6 +441,11 @@ export const APPS_TRANSLATIONS: Record<
       description:
         'Slimme vertrek- & aankomstcontroles van en naar camping/camperplaats en Camping Slalom.',
     },
+    11: {
+      name: 'Hond op de Camping-gids',
+      description:
+        'Beste tips, paklijsten & regels voor veilig en ontspannen kamperen met je hond.',
+    },
   },
   fr: {
     1: {name: 'Campsite Swe', description: 'Trouvez des milliers d’aires suédoises, campings & bornes de vidange.'},
@@ -446,6 +461,11 @@ export const APPS_TRANSLATIONS: Record<
       name: 'CampingCheck',
       description:
         'Contrôles intelligents de départ et d’arrivée vers/depuis campings & aires, et Slalom Camping.',
+    },
+    11: {
+      name: 'Guide Camping avec Chien',
+      description:
+        'Conseils pratiques, check-lists & règles pour camper et voyager sereinement avec son chien.',
     },
   },
   it: {
@@ -463,6 +483,11 @@ export const APPS_TRANSLATIONS: Record<
       description:
         'Controlli smart di partenza e arrivo da e per campeggi/aree sosta e Slalom Camping.',
     },
+    11: {
+      name: 'Guida Campeggio con Cane',
+      description:
+        'I migliori consigli, liste bagagli e regole per viaggiare e campeggiare sereni con il cane.',
+    },
   },
   es: {
     1: {name: 'Campsite Swe', description: 'Encuentra miles de áreas de autocaravanas, campings y puntos de vaciado en Suecia.'},
@@ -478,6 +503,11 @@ export const APPS_TRANSLATIONS: Record<
       name: 'CampingCheck',
       description:
         'Revisiones inteligentes de salida y llegada a campings/áreas y Slalom Camping.',
+    },
+    11: {
+      name: 'Guía de Camping con Perro',
+      description:
+        'Los mejores consejos, listas de equipaje y normas para viajar y acampar seguro con tu perro.',
     },
   },
 };

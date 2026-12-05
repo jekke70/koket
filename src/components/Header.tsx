@@ -39,11 +39,9 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="font-display font-bold text-lg sm:text-xl tracking-tight text-[#fdfbf7] whitespace-nowrap">
                 {t.appName}
               </span>
-              {!isPlusUnlocked && (
-                <span className="inline-flex items-center rounded-md bg-[#2d5a3c] border border-[#4c8a60]/50 px-2 py-0.5 text-[11px] font-semibold text-[#e6f4ea] whitespace-nowrap">
-                  {t.freeRecipesBadge}
-                </span>
-              )}
+              <span className="inline-flex items-center rounded-md bg-[#2d5a3c] border border-[#4c8a60]/50 px-2 py-0.5 text-[11px] font-semibold text-[#e6f4ea] whitespace-nowrap">
+                {t.priceTagFreePlus}
+              </span>
             </div>
             <p className="text-xs text-[#c7d6cb] leading-tight mt-0.5">
               {t.byCrazyCamper}

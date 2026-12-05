@@ -1,7 +1,7 @@
 import React, {useEffect} from 'react';
 import {Check, ExternalLink, X} from 'lucide-react';
 import {CRAZY_CAMPER_APPS} from '../data/crazyCamperApps';
-import {localizeApp, useI18n} from '../i18n';
+import {buildCrazyCamperUrl, localizeApp, useI18n} from '../i18n';
 
 interface AppsModalProps {
   open: boolean;
@@ -74,10 +74,15 @@ export const AppsModal: React.FC<AppsModalProps> = ({open, onClose}) => {
                           {app.name}
                         </h3>
                       </div>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-[#2d5a3c] text-white px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap shrink-0">
-                        <Check className="w-3 h-3" aria-hidden="true" />
-                        {t.appsYouAreHere}
-                      </span>
+                      <div className="flex items-center gap-1.5 flex-wrap justify-end shrink-0">
+                        <span className="inline-flex items-center rounded-md bg-[#fef3c7] text-[#92400e] border border-[#fde68a] px-2 py-0.5 text-[11px] font-bold whitespace-nowrap">
+                          {t.priceTagFreePlus}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md bg-[#2d5a3c] text-white px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap">
+                          <Check className="w-3 h-3" aria-hidden="true" />
+                          {t.appsYouAreHere}
+                        </span>
+                      </div>
                     </div>
                     <p className="text-xs text-[#4b584e] mt-1.5 leading-relaxed">
                       {app.description}
@@ -93,7 +98,7 @@ export const AppsModal: React.FC<AppsModalProps> = ({open, onClose}) => {
             return (
               <a
                 key={app.id}
-                href={app.url}
+                href={buildCrazyCamperUrl(app.url, lang)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group rounded-xl bg-white hover:bg-[#faf6ee] border border-[#e3d9c6] hover:border-[#d97706] p-4 flex flex-col justify-between gap-2 transition-all"
@@ -108,10 +113,21 @@ export const AppsModal: React.FC<AppsModalProps> = ({open, onClose}) => {
                         {app.name}
                       </h3>
                     </div>
-                    <ExternalLink
-                      className="w-4 h-4 text-[#8c7e65] group-hover:text-[#d97706] shrink-0 mt-0.5 transition-colors"
-                      aria-hidden="true"
-                    />
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span
+                        className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold whitespace-nowrap border ${
+                          app.pricingType === 'free'
+                            ? 'bg-[#e6f4ea] text-[#1e5631] border-[#a3d9b1]'
+                            : 'bg-[#fef3c7] text-[#92400e] border-[#fde68a]'
+                        }`}
+                      >
+                        {app.pricingType === 'free' ? t.priceTag100Free : t.priceTagFreePlus}
+                      </span>
+                      <ExternalLink
+                        className="w-4 h-4 text-[#8c7e65] group-hover:text-[#d97706] shrink-0 transition-colors"
+                        aria-hidden="true"
+                      />
+                    </div>
                   </div>
                   <p className="text-xs text-[#4b584e] mt-1.5 leading-relaxed">
                     {app.description}

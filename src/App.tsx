@@ -34,7 +34,7 @@ import {BonusTipsView} from './components/BonusTipsView';
 import {PlusUpgradeModal} from './components/PlusUpgradeModal';
 import {PrintableRecipeBook} from './components/PrintableRecipeBook';
 import {LegalModal} from './components/LegalModal';
-import {localizeRecipe, useI18n} from './i18n';
+import {buildCrazyCamperUrl, localizeRecipe, useI18n} from './i18n';
 import {LEGAL_CONTENT, LegalTab} from './i18n/legal';
 
 const STORAGE_KEYS = {
@@ -792,7 +792,7 @@ export default function App() {
           </div>
 
           <a
-            href="https://app.crazycamper.org"
+            href={buildCrazyCamperUrl('https://app.crazycamper.org', lang)}
             target="_blank"
             rel="noopener noreferrer"
             className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-[#fdfbf7] hover:bg-white border border-[#d6cbb4] hover:border-[#2d5a3c] px-4 py-2 text-xs sm:text-sm font-semibold text-[#1b3022] hover:text-[#2d5a3c] transition-colors shadow-2xs shrink-0"
