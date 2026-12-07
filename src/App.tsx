@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {
   BookOpen,
   Dices,
@@ -34,6 +34,7 @@ import {BonusTipsView} from './components/BonusTipsView';
 import {PlusUpgradeModal} from './components/PlusUpgradeModal';
 import {PrintableRecipeBook} from './components/PrintableRecipeBook';
 import {LegalModal} from './components/LegalModal';
+import {useFirebaseAuth} from './context/FirebaseAuthContext';
 import {buildCrazyCamperUrl, localizeRecipe, useI18n} from './i18n';
 import {LEGAL_CONTENT, LegalTab} from './i18n/legal';
 
@@ -77,6 +78,8 @@ export default function App() {
   const {canNativeInstall, isInstalled, isIOS, install} = usePWAInstall();
   const isOnline = useOnlineStatus();
 
+  const {isFirebasePlus} = useFirebaseAuth();
+
   // Persistent state in localStorage
   const [favorites, setFavorites] = useState<string[]>(() =>
     readStorage<string[]>(STORAGE_KEYS.favorites, [])
@@ -91,9 +94,11 @@ export default function App() {
     const saved = readStorage<number>(STORAGE_KEYS.servings, 4);
     return saved >= 1 && saved <= 6 ? saved : 4;
   });
-  const [isPlusUnlocked, setIsPlusUnlocked] = useState<boolean>(() =>
+  const [isLocalPlusUnlocked, setIsLocalPlusUnlocked] = useState<boolean>(() =>
     readStorage<boolean>(PLUS_STORAGE_KEY, false)
   );
+  const isPlusUnlocked = isLocalPlusUnlocked || isFirebasePlus;
+  const prevFirebasePlusRef = useRef<boolean>(isFirebasePlus);
 
   // UI state
   const [activeTab, setActiveTab] = useState<MainTab>('recept');
@@ -150,11 +155,11 @@ export default function App() {
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(PLUS_STORAGE_KEY, JSON.stringify(isPlusUnlocked));
+      window.localStorage.setItem(PLUS_STORAGE_KEY, JSON.stringify(isLocalPlusUnlocked));
     } catch {
       // Ignore storage quota errors
     }
-  }, [isPlusUnlocked]);
+  }, [isLocalPlusUnlocked]);
 
   const showToast = (msg: string, withShoppingLink = false) => {
     setToastMessage(msg);
@@ -164,12 +169,28 @@ export default function App() {
     }, 3400);
   };
 
+  // Detect automatic Plus unlock from Firebase Firestore (users/{uid}.isAllAccessPlus || isPlus)
+  useEffect(() => {
+    const wasFirebasePlus = prevFirebasePlusRef.current;
+    prevFirebasePlusRef.current = isFirebasePlus;
+
+    if (!wasFirebasePlus && isFirebasePlus && plusModalOpen) {
+      showToast(t.toastFirebasePlusUnlocked);
+      if (plusContextRecipeId) {
+        setSelectedRecipeId(plusContextRecipeId);
+        setPlusContextRecipeId(null);
+        setPlusModalOpen(false);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isFirebasePlus]);
+
   // Detect automatic return from Stripe (?plus=success)
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
       if (params.get('plus') === 'success') {
-        setIsPlusUnlocked(true);
+        setIsLocalPlusUnlocked(true);
         window.localStorage.setItem(PLUS_STORAGE_KEY, 'true');
         params.delete('plus');
         const nextQuery = params.toString();
@@ -220,7 +241,7 @@ export default function App() {
   };
 
   const handleUnlockPlus = (source: 'vip' | 'stripe') => {
-    setIsPlusUnlocked(true);
+    setIsLocalPlusUnlocked(true);
     try {
       window.localStorage.setItem(PLUS_STORAGE_KEY, 'true');
     } catch {

@@ -8,6 +8,7 @@ import {
   ExternalLink,
   Gift,
   KeyRound,
+  LogOut,
   PlusCircle,
   Printer,
   ShieldCheck,
@@ -17,6 +18,7 @@ import {
 import {Recipe} from '../types';
 import {CATEGORY_META} from '../utils/recipeUtils';
 import {STRIPE_CHECKOUT_URL, verifyVipCode} from '../utils/plusAccess';
+import {useFirebaseAuth} from '../context/FirebaseAuthContext';
 import {getLocalizedTimeLabel, useI18n} from '../i18n';
 import {LEGAL_CONTENT, LegalTab} from '../i18n/legal';
 import {RecipeImage} from './RecipeImage';
@@ -46,6 +48,16 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
 }) => {
   const {lang, t} = useI18n();
   const legal = LEGAL_CONTENT[lang];
+  const {
+    user,
+    isFirebasePlus,
+    isCheckingEntitlement,
+    isSigningIn,
+    authErrorCode,
+    signInWithGoogle,
+    signOutUser,
+    clearAuthError,
+  } = useFirebaseAuth();
   const [showVipForm, setShowVipForm] = useState(false);
   const [vipInput, setVipInput] = useState('');
   const [vipError, setVipError] = useState<string | null>(null);
@@ -57,13 +69,14 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
     setVipInput('');
     setVipError(null);
     setShowVipForm(false);
+    clearAuthError();
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
+  }, [open, onClose, clearAuthError]);
 
   if (!open) return null;
 
@@ -162,6 +175,27 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
                   <span>{t.addCustomBtnShort}</span>
                 </button>
               </div>
+
+              {user && (
+                <div className="pt-3 border-t border-[#e8decb] flex items-center justify-between gap-3 text-xs">
+                  <div className="min-w-0">
+                    <p className="font-semibold text-[#1b3022] truncate">
+                      {t.plusGoogleSignedInAs(user.email || user.displayName || user.uid)}
+                    </p>
+                    {isFirebasePlus && (
+                      <p className="text-[#2d5a3c] mt-0.5">{t.plusGoogleActiveViaAccount}</p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void signOutUser()}
+                    className="min-h-[36px] inline-flex items-center gap-1.5 rounded-lg bg-[#f5f0e6] hover:bg-[#ebe3d3] border border-[#ddd2bc] px-3 py-1.5 font-semibold text-[#4a564d] hover:text-[#1b3022] transition-colors shrink-0 cursor-pointer"
+                  >
+                    <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{t.plusGoogleSignOutBtn}</span>
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <>
@@ -305,6 +339,76 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
                       {legal.footerPrivacyLink}
                     </button>
                     .
+                  </p>
+                )}
+
+                <a
+                  href={'https://' + 'crazycamper.org'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[42px] inline-flex items-center justify-center rounded-xl bg-[#f5f0e6] hover:bg-[#ebe3d3] border border-[#ddd2bc] hover:border-[#c9b99c] px-3.5 py-2 text-xs font-semibold text-[#425046] hover:text-[#1b3022] transition-colors text-center leading-snug"
+                >
+                  {t.plusAllAccessBtn}
+                </a>
+              </div>
+
+              {/* Crazy Camper Account (Google Sign-In for All-Access Plus / Campsite Swe Plus) */}
+              <div className="pt-3 border-t border-[#e8decb] space-y-2.5">
+                <p className="text-xs font-semibold text-[#5c5342] text-center">
+                  {t.plusGoogleHeading}
+                </p>
+
+                {!user ? (
+                  <button
+                    type="button"
+                    disabled={isSigningIn}
+                    onClick={() => void signInWithGoogle()}
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 rounded-xl bg-white hover:bg-[#f8f5ee] border border-[#d6cbb4] hover:border-[#2d5a3c] px-4 py-2.5 text-sm font-semibold text-[#1f2922] transition-colors shadow-2xs disabled:opacity-60 cursor-pointer"
+                  >
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="#4285F4"
+                        d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.45c-.28 1.48-1.12 2.74-2.38 3.58v2.97h3.85c2.25-2.07 3.57-5.13 3.57-8.58z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.97c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.28v3.07C3.25 21.3 7.31 24 12 24z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M5.25 14.3a7.17 7.17 0 0 1 0-4.6V6.63H1.28a12 12 0 0 0 0 10.74l3.97-3.07z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.7 1.28 6.63l3.97 3.07c.95-2.85 3.61-4.97 6.75-4.97z"
+                      />
+                    </svg>
+                    <span>{isSigningIn ? t.plusGoogleSigningIn : t.plusGoogleSignInBtn}</span>
+                  </button>
+                ) : (
+                  <div className="rounded-xl bg-[#f5f0e6] border border-[#e3d9c6] p-3 flex items-center justify-between gap-3">
+                    <div className="min-w-0 text-xs">
+                      <p className="font-semibold text-[#1b3022] truncate">
+                        {t.plusGoogleSignedInAs(user.email || user.displayName || user.uid)}
+                      </p>
+                      <p className="text-[#5c5342] mt-0.5">
+                        {isCheckingEntitlement ? t.plusGoogleChecking : t.plusGoogleNoPlusFound}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void signOutUser()}
+                      className="min-h-[36px] inline-flex items-center gap-1.5 rounded-lg bg-white hover:bg-[#ebe3d3] border border-[#d6cbb4] px-3 py-1.5 text-xs font-semibold text-[#4a564d] hover:text-[#1b3022] transition-colors shrink-0 cursor-pointer"
+                    >
+                      <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{t.plusGoogleSignOutBtn}</span>
+                    </button>
+                  </div>
+                )}
+
+                {authErrorCode === 'signin_failed' && (
+                  <p role="alert" className="text-xs font-medium text-[#b91c1c] text-center">
+                    {t.plusGoogleAuthError}
                   </p>
                 )}
               </div>

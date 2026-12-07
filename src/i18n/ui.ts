@@ -191,10 +191,21 @@ export interface UIStrings {
   plusVipInvalid: string;
   plusReasonCustomRecipe: string;
   plusReasonPdfBook: string;
+  plusAllAccessBtn: string;
+  plusGoogleHeading: string;
+  plusGoogleSignInBtn: string;
+  plusGoogleSigningIn: string;
+  plusGoogleChecking: string;
+  plusGoogleSignedInAs: (email: string) => string;
+  plusGoogleNoPlusFound: string;
+  plusGoogleActiveViaAccount: string;
+  plusGoogleSignOutBtn: string;
+  plusGoogleAuthError: string;
 
   // Toasts
   toastStripeUnlocked: string;
   toastVipUnlocked: string;
+  toastFirebasePlusUnlocked: string;
   toastAddedIngredients: (title: string, servings: number) => string;
   toastViewList: string;
   toastSavedCustom: (title: string) => string;
@@ -422,9 +433,21 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Ogiltig värdekod. Kontrollera stavningen och försök igen.',
     plusReasonCustomRecipe: '➕ Att spara egna familjerecept direkt i appen ingår i Campingköket Plus (49 kr engångsköp).',
     plusReasonPdfBook: '📖 Utskriftsvänlig Receptbok (Spara som PDF) för husbilen & husvagnen ingår i Campingköket Plus (49 kr engångsköp).',
+    plusAllAccessBtn:
+      'Ingår i Crazy Camper All-Access Plus (129 kr/år) – lås upp alla 20 appar på crazycamper.org ↗',
+    plusGoogleHeading: 'Har du redan Crazy Camper All-Access Plus eller Campsite Swe Plus?',
+    plusGoogleSignInBtn: 'Logga in med Google',
+    plusGoogleSigningIn: 'Loggar in...',
+    plusGoogleChecking: 'Kontrollerar Plus-status...',
+    plusGoogleSignedInAs: (email: string) => `Inloggad som ${email}`,
+    plusGoogleNoPlusFound: 'Inget aktivt Plus-medlemskap hittades på detta konto ännu.',
+    plusGoogleActiveViaAccount: 'Upplåst automatiskt via ditt Crazy Camper-konto',
+    plusGoogleSignOutBtn: 'Logga ut',
+    plusGoogleAuthError: 'Det gick inte att logga in med Google just nu. Försök igen.',
 
     toastStripeUnlocked: '🎉 Tack för ditt köp! Campingköket Plus är nu aktivt — alla 44 recept är upplåsta.',
     toastVipUnlocked: '👑 Värdekod aktiverad! Campingköket Plus är nu upplåst med alla 44 recept.',
+    toastFirebasePlusUnlocked: '👑 Välkommen! Campingköket Plus har låsts upp automatiskt via ditt Crazy Camper-konto.',
     toastAddedIngredients: (title, s) => `Lade till ingredienser från "${title}" (${s} port)`,
     toastViewList: 'Visa lista',
     toastSavedCustom: (title) => `Sparade "${title}" i dina campingrecept!`,
@@ -649,9 +672,21 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Invalid voucher code. Please check the spelling and try again.',
     plusReasonCustomRecipe: '➕ Saving your own family recipes directly in the app is included in Camping Kitchen Plus (~4,99 € / 49 SEK one-time).',
     plusReasonPdfBook: '📖 The printable offline Recipe Book (Save as PDF) is included in Camping Kitchen Plus (~4,99 € / 49 SEK one-time).',
+    plusAllAccessBtn:
+      'Included in Crazy Camper All-Access Plus (129 SEK/yr) – unlock all 20 apps at crazycamper.org ↗',
+    plusGoogleHeading: 'Already have Crazy Camper All-Access Plus or Campsite Swe Plus?',
+    plusGoogleSignInBtn: 'Sign in with Google',
+    plusGoogleSigningIn: 'Signing in...',
+    plusGoogleChecking: 'Checking Plus status...',
+    plusGoogleSignedInAs: (email: string) => `Signed in as ${email}`,
+    plusGoogleNoPlusFound: 'No active Plus membership was found on this account yet.',
+    plusGoogleActiveViaAccount: 'Unlocked automatically via your Crazy Camper account',
+    plusGoogleSignOutBtn: 'Sign out',
+    plusGoogleAuthError: 'Could not sign in with Google right now. Please try again.',
 
     toastStripeUnlocked: '🎉 Thank you for your purchase! Camping Kitchen Plus is now active — all 44 recipes are unlocked.',
     toastVipUnlocked: '👑 Voucher code activated! Camping Kitchen Plus is now unlocked with all 44 recipes.',
+    toastFirebasePlusUnlocked: '👑 Welcome! Camping Kitchen Plus has been unlocked automatically via your Crazy Camper account.',
     toastAddedIngredients: (title, s) => `Added ingredients from "${title}" (${s} serv.)`,
     toastViewList: 'View list',
     toastSavedCustom: (title) => `Saved "${title}" to your camping recipes!`,
@@ -876,9 +911,21 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Ungültiger Gutscheincode. Bitte prüfe die Schreibweise.',
     plusReasonCustomRecipe: '➕ Eigene Familienrezepte direkt in der App zu speichern ist in Campingküche Plus (~4,99 € / 49 SEK einmalig) enthalten.',
     plusReasonPdfBook: '📖 Das druckbare Offline-Rezeptbuch (PDF) ist in Campingküche Plus (~4,99 € / 49 SEK einmalig) enthalten.',
+    plusAllAccessBtn:
+      'Inklusive in Crazy Camper All-Access Plus (129 SEK/Jahr) – alle 20 Apps auf crazycamper.org freischalten ↗',
+    plusGoogleHeading: 'Hast du bereits Crazy Camper All-Access Plus oder Campsite Swe Plus?',
+    plusGoogleSignInBtn: 'Mit Google anmelden',
+    plusGoogleSigningIn: 'Anmeldung läuft...',
+    plusGoogleChecking: 'Plus-Status wird geprüft...',
+    plusGoogleSignedInAs: (email: string) => `Angemeldet als ${email}`,
+    plusGoogleNoPlusFound: 'Für dieses Konto wurde noch keine aktive Plus-Mitgliedschaft gefunden.',
+    plusGoogleActiveViaAccount: 'Automatisch über dein Crazy Camper-Konto freigeschaltet',
+    plusGoogleSignOutBtn: 'Abmelden',
+    plusGoogleAuthError: 'Google-Anmeldung ist gerade fehlgeschlagen. Bitte versuche es erneut.',
 
     toastStripeUnlocked: '🎉 Vielen Dank für deinen Kauf! Campingküche Plus ist jetzt aktiv — alle 44 Rezepte sind freigeschaltet.',
     toastVipUnlocked: '👑 Gutscheincode aktiviert! Alle 44 Rezepte in Campingküche Plus sind jetzt freigeschaltet.',
+    toastFirebasePlusUnlocked: '👑 Willkommen! Campingküche Plus wurde automatisch über dein Crazy Camper-Konto freigeschaltet.',
     toastAddedIngredients: (title, s) => `Zutaten von „${title}“ hinzugefügt (${s} Port.)`,
     toastViewList: 'Liste öffnen',
     toastSavedCustom: (title) => `„${title}“ in deinen Campingrezepten gespeichert!`,
@@ -1103,9 +1150,21 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Ongeldige waardecode. Controleer de spelling en probeer opnieuw.',
     plusReasonCustomRecipe: '➕ Eigen familierecepten direct in de app opslaan zit in Campingkeuken Plus (~4,99 € / 49 SEK eenmalig).',
     plusReasonPdfBook: '📖 Het printbare offline Receptenboek (PDF) zit in Campingkeuken Plus (~4,99 € / 49 SEK eenmalig).',
+    plusAllAccessBtn:
+      'Inbegrepen bij Crazy Camper All-Access Plus (129 SEK/jaar) – ontgrendel alle 20 apps op crazycamper.org ↗',
+    plusGoogleHeading: 'Heb je al Crazy Camper All-Access Plus of Campsite Swe Plus?',
+    plusGoogleSignInBtn: 'Inloggen met Google',
+    plusGoogleSigningIn: 'Bezig met inloggen...',
+    plusGoogleChecking: 'Plus-status controleren...',
+    plusGoogleSignedInAs: (email: string) => `Ingelogd als ${email}`,
+    plusGoogleNoPlusFound: 'Er is nog geen actief Plus-lidmaatschap gevonden op dit account.',
+    plusGoogleActiveViaAccount: 'Automatisch ontgrendeld via je Crazy Camper-account',
+    plusGoogleSignOutBtn: 'Uitloggen',
+    plusGoogleAuthError: 'Inloggen met Google is nu niet gelukt. Probeer het opnieuw.',
 
     toastStripeUnlocked: '🎉 Bedankt voor je aankoop! Campingkeuken Plus is nu actief — alle 44 recepten zijn ontgrendeld.',
     toastVipUnlocked: '👑 Waardecode geactiveerd! Alle 44 recepten in Campingkeuken Plus zijn nu ontgrendeld.',
+    toastFirebasePlusUnlocked: '👑 Welkom! Campingkeuken Plus is automatisch ontgrendeld via je Crazy Camper-account.',
     toastAddedIngredients: (title, s) => `Ingrediënten van "${title}" toegevoegd (${s} port.)`,
     toastViewList: 'Bekijk lijst',
     toastSavedCustom: (title) => `"${title}" opgeslagen bij je campingrecepten!`,
@@ -1330,9 +1389,21 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Code invalide. Vérifiez l’orthographe et réessayez.',
     plusReasonCustomRecipe: '➕ L’enregistrement de vos propres recettes familiales est inclus dans Cuisine Camping Plus (~4,99 € / 49 SEK achat unique).',
     plusReasonPdfBook: '📖 Le livre de recettes imprimable (PDF) est inclus dans Cuisine Camping Plus (~4,99 € / 49 SEK achat unique).',
+    plusAllAccessBtn:
+      'Inclus dans Crazy Camper All-Access Plus (129 SEK/an) – débloquez les 20 apps sur crazycamper.org ↗',
+    plusGoogleHeading: 'Vous avez déjà Crazy Camper All-Access Plus ou Campsite Swe Plus ?',
+    plusGoogleSignInBtn: 'Se connecter avec Google',
+    plusGoogleSigningIn: 'Connexion...',
+    plusGoogleChecking: 'Vérification du statut Plus...',
+    plusGoogleSignedInAs: (email: string) => `Connecté en tant que ${email}`,
+    plusGoogleNoPlusFound: 'Aucun abonnement Plus actif n’a encore été trouvé sur ce compte.',
+    plusGoogleActiveViaAccount: 'Débloqué automatiquement via votre compte Crazy Camper',
+    plusGoogleSignOutBtn: 'Se déconnecter',
+    plusGoogleAuthError: 'Impossible de se connecter avec Google pour le moment. Veuillez réessayer.',
 
     toastStripeUnlocked: '🎉 Merci pour votre achat ! Cuisine Camping Plus est actif — les 44 recettes sont débloquées.',
     toastVipUnlocked: '👑 Code activé ! Les 44 recettes de Cuisine Camping Plus sont maintenant débloquées.',
+    toastFirebasePlusUnlocked: '👑 Bienvenue ! Cuisine Camping Plus a été débloqué automatiquement via votre compte Crazy Camper.',
     toastAddedIngredients: (title, s) => `Ingrédients de « ${title} » ajoutés (${s} pers.)`,
     toastViewList: 'Voir la liste',
     toastSavedCustom: (title) => `« ${title} » enregistré dans vos recettes !`,
@@ -1557,9 +1628,21 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Codice non valido. Controlla e riprova.',
     plusReasonCustomRecipe: '➕ Salvare le tue ricette di famiglia nell’app è incluso in Cucina da Campeggio Plus (~4,99 € / 49 SEK una tantum).',
     plusReasonPdfBook: '📖 Il Ricettario stampabile offline (PDF) è incluso in Cucina da Campeggio Plus (~4,99 € / 49 SEK una tantum).',
+    plusAllAccessBtn:
+      'Incluso in Crazy Camper All-Access Plus (129 SEK/anno) – sblocca tutte le 20 app su crazycamper.org ↗',
+    plusGoogleHeading: 'Hai già Crazy Camper All-Access Plus o Campsite Swe Plus?',
+    plusGoogleSignInBtn: 'Accedi con Google',
+    plusGoogleSigningIn: 'Accesso in corso...',
+    plusGoogleChecking: 'Verifica stato Plus...',
+    plusGoogleSignedInAs: (email: string) => `Accesso effettuato come ${email}`,
+    plusGoogleNoPlusFound: 'Nessun abbonamento Plus attivo trovato su questo account.',
+    plusGoogleActiveViaAccount: 'Sbloccato automaticamente tramite il tuo account Crazy Camper',
+    plusGoogleSignOutBtn: 'Esci',
+    plusGoogleAuthError: 'Impossibile accedere con Google al momento. Riprova.',
 
     toastStripeUnlocked: '🎉 Grazie per l’acquisto! Cucina da Campeggio Plus è attivo — tutte le 44 ricette sono sbloccate.',
     toastVipUnlocked: '👑 Codice attivato! Tutte le 44 ricette di Cucina da Campeggio Plus sono sbloccate.',
+    toastFirebasePlusUnlocked: '👑 Benvenuto! Cucina da Campeggio Plus è stato sbloccato automaticamente tramite il tuo account Crazy Camper.',
     toastAddedIngredients: (title, s) => `Ingredienti di "${title}" aggiunti (${s} porz.)`,
     toastViewList: 'Vedi lista',
     toastSavedCustom: (title) => `"${title}" salvata nelle tue ricette!`,
@@ -1784,9 +1867,21 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Código no válido. Revisa cómo está escrito e inténtalo de nuevo.',
     plusReasonCustomRecipe: '➕ Guardar tus propias recetas familiares en la app está incluido en Cocina Camper Plus (~4,99 € / 49 SEK pago único).',
     plusReasonPdfBook: '📖 El Recetario imprimible sin conexión (PDF) está incluido en Cocina Camper Plus (~4,99 € / 49 SEK pago único).',
+    plusAllAccessBtn:
+      'Incluido en Crazy Camper All-Access Plus (129 SEK/año) – desbloquea las 20 apps en crazycamper.org ↗',
+    plusGoogleHeading: '¿Ya tienes Crazy Camper All-Access Plus o Campsite Swe Plus?',
+    plusGoogleSignInBtn: 'Iniciar sesión con Google',
+    plusGoogleSigningIn: 'Iniciando sesión...',
+    plusGoogleChecking: 'Comprobando estado Plus...',
+    plusGoogleSignedInAs: (email: string) => `Sesión iniciada como ${email}`,
+    plusGoogleNoPlusFound: 'Todavía no se encontró una suscripción Plus activa en esta cuenta.',
+    plusGoogleActiveViaAccount: 'Desbloqueado automáticamente con tu cuenta de Crazy Camper',
+    plusGoogleSignOutBtn: 'Cerrar sesión',
+    plusGoogleAuthError: 'No se pudo iniciar sesión con Google ahora mismo. Inténtalo de nuevo.',
 
     toastStripeUnlocked: '🎉 ¡Gracias por tu compra! Cocina Camper Plus está activo — las 44 recetas están desbloqueadas.',
     toastVipUnlocked: '👑 ¡Código activado! Las 44 recetas de Cocina Camper Plus ya están desbloqueadas.',
+    toastFirebasePlusUnlocked: '👑 ¡Bienvenido! Cocina Camper Plus se ha desbloqueado automáticamente con tu cuenta de Crazy Camper.',
     toastAddedIngredients: (title, s) => `Ingredientes de «${title}» añadidos (${s} rac.)`,
     toastViewList: 'Ver lista',
     toastSavedCustom: (title) => `¡«${title}» guardada en tus recetas camper!`,

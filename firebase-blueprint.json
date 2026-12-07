@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "UserEntitlement": {
+      "title": "UserEntitlement",
+      "description": "Shared Crazy Camper user document containing Pro/Plus entitlement flags.",
+      "type": "object",
+      "properties": {
+        "isAllAccessPlus": {
+          "type": "boolean",
+          "description": "Indicates active Crazy Camper All-Access Plus membership."
+        },
+        "isPlus": {
+          "type": "boolean",
+          "description": "Indicates active Plus membership."
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": {
+        "$ref": "#/entities/UserEntitlement"
+      },
+      "description": "Owner-only read access to check isAllAccessPlus and isPlus entitlement flags."
+    }
+  }
+}

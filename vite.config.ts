@@ -61,6 +61,7 @@ export default defineConfig(() => {
         },
         workbox: {
           // Precache core app shell & icons; cache recipe photos at runtime so SW installs fast on Netlify/mobile
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           navigateFallback: '/index.html',
           runtimeCaching: [
