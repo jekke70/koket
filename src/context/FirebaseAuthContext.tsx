@@ -1,53 +1,58 @@
 import React, {createContext, useCallback, useContext, useEffect, useMemo, useState} from 'react';
 import {onAuthStateChanged, signInWithPopup, signOut, User} from 'firebase/auth';
-import {doc, onSnapshot} from 'firebase/firestore';
+import {doc, getDoc, onSnapshot} from 'firebase/firestore';
 import {
   auth,
   buildFirestoreErrorInfo,
   db,
   googleProvider,
   handleFirestoreError,
-  hasNamedDatabase,
   OperationType,
-  sharedDefaultDb,
 } from '../firebase';
 
 interface FirebaseAuthContextValue {
   user: User | null;
   authReady: boolean;
+  isPro: boolean;
   isFirebasePlus: boolean;
   isCheckingEntitlement: boolean;
   isSigningIn: boolean;
   authErrorCode: 'signin_failed' | null;
   signInWithGoogle: () => Promise<void>;
   signOutUser: () => Promise<void>;
+  refreshEntitlement: () => Promise<void>;
   clearAuthError: () => void;
 }
 
 const FirebaseAuthContext = createContext<FirebaseAuthContextValue>({
   user: null,
   authReady: false,
+  isPro: false,
   isFirebasePlus: false,
   isCheckingEntitlement: false,
   isSigningIn: false,
   authErrorCode: null,
   signInWithGoogle: async () => undefined,
   signOutUser: async () => undefined,
+  refreshEntitlement: async () => undefined,
   clearAuthError: () => undefined,
 });
 
 function hasEntitlementFlag(data: Record<string, unknown> | undefined): boolean {
   if (!data) return false;
-  return data.isAllAccessPlus === true || data.isPlus === true;
+  return (
+    data.isAllAccessPlus === true ||
+    data.isPlus === true ||
+    data.isAllAccessPlus === 'true' ||
+    data.isPlus === 'true'
+  );
 }
 
 export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({children}) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
-  const [defaultDbPlus, setDefaultDbPlus] = useState(false);
-  const [appletDbPlus, setAppletDbPlus] = useState(false);
-  const [defaultDbChecked, setDefaultDbChecked] = useState(true);
-  const [appletDbChecked, setAppletDbChecked] = useState(true);
+  const [user, setUser] = useState<User | null>(() => auth.currentUser);
+  const [authReady, setAuthReady] = useState<boolean>(() => Boolean(auth.currentUser));
+  const [isFirebasePlus, setIsFirebasePlus] = useState(false);
+  const [isCheckingEntitlement, setIsCheckingEntitlement] = useState(true);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [authErrorCode, setAuthErrorCode] = useState<'signin_failed' | null>(null);
 
@@ -60,7 +65,7 @@ export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({chi
       },
       (error) => {
         console.warn('Firebase Auth state listener error:', error);
-        setUser(null);
+        setUser(auth.currentUser ?? null);
         setAuthReady(true);
       }
     );
@@ -69,80 +74,69 @@ export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({chi
 
   const uid = user?.uid ?? null;
 
+  const fetchEntitlementOnce = useCallback(async (targetUid: string) => {
+    const userDocPath = `users/${targetUid}`;
+    try {
+      const snap = await getDoc(doc(db, 'users', targetUid));
+      const data = snap.exists() ? (snap.data() as Record<string, unknown>) : undefined;
+      setIsFirebasePlus(hasEntitlementFlag(data));
+      setIsCheckingEntitlement(false);
+    } catch (error) {
+      setIsCheckingEntitlement(false);
+      const errInfo = buildFirestoreErrorInfo(error, OperationType.GET, userDocPath);
+      console.warn('Firestore users/{uid} getDoc notice:', JSON.stringify(errInfo));
+    }
+  }, []);
+
   useEffect(() => {
-    if (!authReady || !uid) {
-      setDefaultDbPlus(false);
-      setAppletDbPlus(false);
-      setDefaultDbChecked(true);
-      setAppletDbChecked(true);
+    if (!uid) {
+      setIsFirebasePlus(false);
+      setIsCheckingEntitlement(false);
       return;
     }
 
     const userDocPath = `users/${uid}`;
-    setDefaultDbChecked(false);
-    setAppletDbChecked(!hasNamedDatabase);
+    setIsCheckingEntitlement(true);
 
-    const unsubscribers: (() => void)[] = [];
+    // 1) Immediate one-shot getDoc read so Pro/Plus access unlocks immediately upon login
+    void fetchEntitlementOnce(uid);
 
-    // 1) Listen to shared (default) Firestore database in campsite-swe
-    const defaultRef = doc(sharedDefaultDb, 'users', uid);
-    unsubscribers.push(
-      onSnapshot(
-        defaultRef,
-        (snapshot) => {
-          const data = snapshot.exists()
-            ? (snapshot.data() as Record<string, unknown>)
-            : undefined;
-          setDefaultDbPlus(hasEntitlementFlag(data));
-          setDefaultDbChecked(true);
-        },
-        (error) => {
-          setDefaultDbPlus(false);
-          setDefaultDbChecked(true);
-          if (!hasNamedDatabase) {
-            handleFirestoreError(error, OperationType.GET, userDocPath);
-          } else {
-            const errInfo = buildFirestoreErrorInfo(error, OperationType.GET, userDocPath);
-            console.warn('Shared (default) Firestore lookup notice:', JSON.stringify(errInfo));
-          }
+    // 2) Live onSnapshot listener on users/{uid} in the (default) campsite-swe Firestore database
+    const userDocRef = doc(db, 'users', uid);
+    const unsubscribe = onSnapshot(
+      userDocRef,
+      (snapshot) => {
+        const data = snapshot.exists()
+          ? (snapshot.data() as Record<string, unknown>)
+          : undefined;
+        setIsFirebasePlus(hasEntitlementFlag(data));
+        setIsCheckingEntitlement(false);
+      },
+      (error) => {
+        setIsCheckingEntitlement(false);
+        try {
+          handleFirestoreError(error, OperationType.GET, userDocPath);
+        } catch {
+          // Structured error logged
         }
-      )
+      }
     );
 
-    // 2) Also listen to the applet's configured Firestore database if separate from (default)
-    if (hasNamedDatabase) {
-      const appletRef = doc(db, 'users', uid);
-      unsubscribers.push(
-        onSnapshot(
-          appletRef,
-          (snapshot) => {
-            const data = snapshot.exists()
-              ? (snapshot.data() as Record<string, unknown>)
-              : undefined;
-            setAppletDbPlus(hasEntitlementFlag(data));
-            setAppletDbChecked(true);
-          },
-          (error) => {
-            setAppletDbPlus(false);
-            setAppletDbChecked(true);
-            handleFirestoreError(error, OperationType.GET, userDocPath);
-          }
-        )
-      );
-    }
-
     return () => {
-      for (const unsub of unsubscribers) {
-        unsub();
-      }
+      unsubscribe();
     };
-  }, [authReady, uid]);
+  }, [uid, fetchEntitlementOnce]);
 
   const signInWithGoogle = useCallback(async () => {
     setAuthErrorCode(null);
     setIsSigningIn(true);
     try {
-      await signInWithPopup(auth, googleProvider);
+      const result = await signInWithPopup(auth, googleProvider);
+      if (result.user) {
+        setUser(result.user);
+        setAuthReady(true);
+        void fetchEntitlementOnce(result.user.uid);
+      }
     } catch (error) {
       const code =
         typeof error === 'object' && error !== null && 'code' in error
@@ -155,45 +149,56 @@ export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({chi
     } finally {
       setIsSigningIn(false);
     }
-  }, []);
+  }, [fetchEntitlementOnce]);
 
   const signOutUser = useCallback(async () => {
     setAuthErrorCode(null);
     try {
       await signOut(auth);
+      setUser(null);
+      setIsFirebasePlus(false);
     } catch (error) {
       console.error('Firebase Sign-Out error:', error);
     }
   }, []);
 
+  const refreshEntitlement = useCallback(async () => {
+    const activeUid = auth.currentUser?.uid ?? uid;
+    if (!activeUid) return;
+    await fetchEntitlementOnce(activeUid);
+  }, [uid, fetchEntitlementOnce]);
+
   const clearAuthError = useCallback(() => {
     setAuthErrorCode(null);
   }, []);
 
-  const isFirebasePlus = defaultDbPlus || appletDbPlus;
-  const isCheckingEntitlement = Boolean(uid) && (!defaultDbChecked || !appletDbChecked);
+  const isPro = isFirebasePlus;
 
   const value = useMemo<FirebaseAuthContextValue>(
     () => ({
       user,
       authReady,
+      isPro,
       isFirebasePlus,
       isCheckingEntitlement,
       isSigningIn,
       authErrorCode,
       signInWithGoogle,
       signOutUser,
+      refreshEntitlement,
       clearAuthError,
     }),
     [
       user,
       authReady,
+      isPro,
       isFirebasePlus,
       isCheckingEntitlement,
       isSigningIn,
       authErrorCode,
       signInWithGoogle,
       signOutUser,
+      refreshEntitlement,
       clearAuthError,
     ]
   );

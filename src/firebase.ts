@@ -5,11 +5,8 @@ import firebaseConfig from '../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
 
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-export const hasNamedDatabase = Boolean(
-  firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
-);
-export const sharedDefaultDb = hasNamedDatabase ? getFirestore(app) : db;
+// Shared (default) database in campsite-swe (without firestoreDatabaseId):
+export const db = getFirestore(app);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({prompt: 'select_account'});

@@ -78,7 +78,7 @@ export default function App() {
   const {canNativeInstall, isInstalled, isIOS, install} = usePWAInstall();
   const isOnline = useOnlineStatus();
 
-  const {isFirebasePlus} = useFirebaseAuth();
+  const {user: firebaseUser, isPro: isFirebasePro} = useFirebaseAuth();
 
   // Persistent state in localStorage
   const [favorites, setFavorites] = useState<string[]>(() =>
@@ -97,8 +97,10 @@ export default function App() {
   const [isLocalPlusUnlocked, setIsLocalPlusUnlocked] = useState<boolean>(() =>
     readStorage<boolean>(PLUS_STORAGE_KEY, false)
   );
-  const isPlusUnlocked = isLocalPlusUnlocked || isFirebasePlus;
-  const prevFirebasePlusRef = useRef<boolean>(isFirebasePlus);
+  const isPro = isLocalPlusUnlocked || isFirebasePro;
+  const isPlusUnlocked = isPro;
+  const prevFirebaseProRef = useRef<boolean>(isFirebasePro);
+  const lastSeenUidRef = useRef<string | null>(firebaseUser?.uid ?? null);
 
   // UI state
   const [activeTab, setActiveTab] = useState<MainTab>('recept');
@@ -169,12 +171,15 @@ export default function App() {
     }, 3400);
   };
 
-  // Detect automatic Plus unlock from Firebase Firestore (users/{uid}.isAllAccessPlus || isPlus)
+  // Detect automatic Pro/Plus unlock from Firebase Firestore (users/{uid}.isAllAccessPlus || isPlus)
   useEffect(() => {
-    const wasFirebasePlus = prevFirebasePlusRef.current;
-    prevFirebasePlusRef.current = isFirebasePlus;
+    const wasFirebasePro = prevFirebaseProRef.current;
+    prevFirebaseProRef.current = isFirebasePro;
+    const currentUid = firebaseUser?.uid ?? null;
+    const userJustSignedIn = currentUid !== null && lastSeenUidRef.current !== currentUid;
+    lastSeenUidRef.current = currentUid;
 
-    if (!wasFirebasePlus && isFirebasePlus && plusModalOpen) {
+    if (!wasFirebasePro && isFirebasePro && (plusModalOpen || userJustSignedIn)) {
       showToast(t.toastFirebasePlusUnlocked);
       if (plusContextRecipeId) {
         setSelectedRecipeId(plusContextRecipeId);
@@ -183,7 +188,7 @@ export default function App() {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isFirebasePlus]);
+  }, [isFirebasePro, firebaseUser?.uid]);
 
   // Detect automatic return from Stripe (?plus=success)
   useEffect(() => {
