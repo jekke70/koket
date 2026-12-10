@@ -34,6 +34,7 @@ import {BonusTipsView} from './components/BonusTipsView';
 import {PlusUpgradeModal} from './components/PlusUpgradeModal';
 import {PrintableRecipeBook} from './components/PrintableRecipeBook';
 import {LegalModal} from './components/LegalModal';
+import {AuthModal} from './components/AuthModal';
 import {useFirebaseAuth} from './context/FirebaseAuthContext';
 import {buildCrazyCamperUrl, localizeRecipe, useI18n} from './i18n';
 import {LEGAL_CONTENT, LegalTab} from './i18n/legal';
@@ -117,6 +118,7 @@ export default function App() {
   const [plusContextRecipeId, setPlusContextRecipeId] = useState<string | null>(null);
   const [plusContextReasonKey, setPlusContextReasonKey] = useState<PlusReasonKey>(null);
   const [legalModalTab, setLegalModalTab] = useState<LegalTab | null>(null);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [toastHasShoppingLink, setToastHasShoppingLink] = useState(false);
 
@@ -416,6 +418,7 @@ export default function App() {
           onInstallClick={handleInstallClick}
           onOpenAppsModal={() => setIsAppsModalOpen(true)}
           onOpenPlusModal={() => openPlusModal(null, null)}
+          onOpenAuthModal={() => setIsAuthModalOpen(true)}
         />
 
       {/* Offline banner when network is unavailable */}
@@ -861,6 +864,11 @@ export default function App() {
         activeTab={legalModalTab ?? 'terms'}
         onChangeTab={(tab) => setLegalModalTab(tab)}
         onClose={() => setLegalModalTab(null)}
+      />
+
+      <AuthModal
+        open={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
       />
 
       <RecipeDetailModal

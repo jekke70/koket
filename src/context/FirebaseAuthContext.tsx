@@ -1,6 +1,14 @@
-import React, {createContext, useCallback, useContext, useEffect, useMemo, useState} from 'react';
-import {onAuthStateChanged, signInWithPopup, signOut, User} from 'firebase/auth';
-import {doc, getDoc, onSnapshot} from 'firebase/firestore';
+import React, {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  User,
+} from 'firebase/auth';
+import {doc, getDoc, onSnapshot, serverTimestamp, setDoc} from 'firebase/firestore';
 import {
   auth,
   buildFirestoreErrorInfo,
@@ -10,6 +18,19 @@ import {
   OperationType,
 } from '../firebase';
 
+export type AuthErrorCode =
+  | 'invalid_email'
+  | 'invalid_credentials'
+  | 'email_in_use'
+  | 'weak_password'
+  | 'too_many_requests'
+  | 'network_error'
+  | 'operation_not_allowed'
+  | 'missing_email'
+  | 'missing_password'
+  | 'signin_failed'
+  | null;
+
 interface FirebaseAuthContextValue {
   user: User | null;
   authReady: boolean;
@@ -17,8 +38,11 @@ interface FirebaseAuthContextValue {
   isFirebasePlus: boolean;
   isCheckingEntitlement: boolean;
   isSigningIn: boolean;
-  authErrorCode: 'signin_failed' | null;
-  signInWithGoogle: () => Promise<void>;
+  authErrorCode: AuthErrorCode;
+  signInWithGoogle: () => Promise<boolean>;
+  signInWithEmail: (email: string, password: string) => Promise<boolean>;
+  registerWithEmail: (email: string, password: string) => Promise<boolean>;
+  sendPasswordReset: (email: string) => Promise<boolean>;
   signOutUser: () => Promise<void>;
   refreshEntitlement: () => Promise<void>;
   clearAuthError: () => void;
@@ -32,7 +56,10 @@ const FirebaseAuthContext = createContext<FirebaseAuthContextValue>({
   isCheckingEntitlement: false,
   isSigningIn: false,
   authErrorCode: null,
-  signInWithGoogle: async () => undefined,
+  signInWithGoogle: async () => false,
+  signInWithEmail: async () => false,
+  registerWithEmail: async () => false,
+  sendPasswordReset: async () => false,
   signOutUser: async () => undefined,
   refreshEntitlement: async () => undefined,
   clearAuthError: () => undefined,
@@ -48,13 +75,114 @@ function hasEntitlementFlag(data: Record<string, unknown> | undefined): boolean 
   );
 }
 
+function getFirebaseErrorCode(error: unknown): string {
+  if (typeof error === 'object' && error !== null && 'code' in error) {
+    return String((error as {code?: unknown}).code || '');
+  }
+  return '';
+}
+
+function mapFirebaseAuthError(code: string): AuthErrorCode {
+  switch (code) {
+    case 'auth/invalid-email':
+      return 'invalid_email';
+    case 'auth/invalid-credential':
+    case 'auth/invalid-login-credentials':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return 'invalid_credentials';
+    case 'auth/email-already-in-use':
+      return 'email_in_use';
+    case 'auth/weak-password':
+      return 'weak_password';
+    case 'auth/too-many-requests':
+      return 'too_many_requests';
+    case 'auth/network-request-failed':
+      return 'network_error';
+    case 'auth/operation-not-allowed':
+      return 'operation_not_allowed';
+    default:
+      return 'signin_failed';
+  }
+}
+
 export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({children}) => {
   const [user, setUser] = useState<User | null>(() => auth.currentUser);
   const [authReady, setAuthReady] = useState<boolean>(() => Boolean(auth.currentUser));
   const [isFirebasePlus, setIsFirebasePlus] = useState(false);
   const [isCheckingEntitlement, setIsCheckingEntitlement] = useState(true);
   const [isSigningIn, setIsSigningIn] = useState(false);
-  const [authErrorCode, setAuthErrorCode] = useState<'signin_failed' | null>(null);
+  const [authErrorCode, setAuthErrorCode] = useState<AuthErrorCode>(null);
+  const syncedUidRef = useRef<string | null>(null);
+
+  const syncUserDocument = useCallback(async (firebaseUser: User, explicitAuthEvent = false) => {
+    const targetUid = firebaseUser.uid;
+    if (!targetUid) return;
+    if (!explicitAuthEvent && syncedUidRef.current === targetUid) {
+      return;
+    }
+
+    const userDocPath = `users/${targetUid}`;
+    const userDocRef = doc(db, 'users', targetUid);
+
+    let docExists = false;
+    try {
+      const snap = await getDoc(userDocRef);
+      docExists = snap.exists();
+      if (docExists) {
+        const data = snap.data() as Record<string, unknown>;
+        setIsFirebasePlus(hasEntitlementFlag(data));
+      }
+      setIsCheckingEntitlement(false);
+    } catch (error) {
+      const errInfo = buildFirestoreErrorInfo(error, OperationType.GET, userDocPath);
+      console.warn('Firestore users/{uid} read notice during profile sync:', JSON.stringify(errInfo));
+    }
+
+    const cleanEmail = (firebaseUser.email || '').trim().slice(0, 320);
+    if (cleanEmail.length < 3) {
+      syncedUidRef.current = targetUid;
+      return;
+    }
+
+    const cleanDisplayName = (firebaseUser.displayName || '').trim().slice(0, 120);
+    const rawProvider = firebaseUser.providerData?.[0]?.providerId || 'password';
+    const cleanProvider = rawProvider.trim().slice(0, 40) || 'password';
+
+    const basePayload: Record<string, unknown> = {
+      uid: targetUid,
+      email: cleanEmail,
+      authProvider: cleanProvider,
+      updatedAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp(),
+    };
+    if (cleanDisplayName) {
+      basePayload.displayName = cleanDisplayName;
+    }
+
+    try {
+      if (!docExists) {
+        await setDoc(
+          userDocRef,
+          {
+            ...basePayload,
+            createdAt: serverTimestamp(),
+          },
+          {merge: true}
+        );
+      } else {
+        await setDoc(userDocRef, basePayload, {merge: true});
+      }
+      syncedUidRef.current = targetUid;
+    } catch (error) {
+      const errInfo = buildFirestoreErrorInfo(
+        error,
+        docExists ? OperationType.UPDATE : OperationType.CREATE,
+        userDocPath
+      );
+      console.warn('Firestore users/{uid} profile sync notice:', JSON.stringify(errInfo));
+    }
+  }, []);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(
@@ -62,6 +190,11 @@ export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({chi
       (nextUser) => {
         setUser(nextUser);
         setAuthReady(true);
+        if (nextUser) {
+          void syncUserDocument(nextUser, false);
+        } else {
+          syncedUidRef.current = null;
+        }
       },
       (error) => {
         console.warn('Firebase Auth state listener error:', error);
@@ -70,7 +203,7 @@ export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({chi
       }
     );
     return unsubscribe;
-  }, []);
+  }, [syncUserDocument]);
 
   const uid = user?.uid ?? null;
 
@@ -127,7 +260,7 @@ export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({chi
     };
   }, [uid, fetchEntitlementOnce]);
 
-  const signInWithGoogle = useCallback(async () => {
+  const signInWithGoogle = useCallback(async (): Promise<boolean> => {
     setAuthErrorCode(null);
     setIsSigningIn(true);
     try {
@@ -135,26 +268,126 @@ export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({chi
       if (result.user) {
         setUser(result.user);
         setAuthReady(true);
+        await syncUserDocument(result.user, true);
         void fetchEntitlementOnce(result.user.uid);
+        return true;
       }
+      return false;
     } catch (error) {
-      const code =
-        typeof error === 'object' && error !== null && 'code' in error
-          ? String((error as {code?: unknown}).code)
-          : '';
+      const code = getFirebaseErrorCode(error);
       if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
         console.error('Google Sign-In error:', error);
-        setAuthErrorCode('signin_failed');
+        setAuthErrorCode(mapFirebaseAuthError(code));
       }
+      return false;
     } finally {
       setIsSigningIn(false);
     }
-  }, [fetchEntitlementOnce]);
+  }, [fetchEntitlementOnce, syncUserDocument]);
+
+  const signInWithEmail = useCallback(
+    async (emailInput: string, password: string): Promise<boolean> => {
+      const email = emailInput.trim();
+      if (!email) {
+        setAuthErrorCode('missing_email');
+        return false;
+      }
+      if (!password) {
+        setAuthErrorCode('missing_password');
+        return false;
+      }
+
+      setAuthErrorCode(null);
+      setIsSigningIn(true);
+      try {
+        const result = await signInWithEmailAndPassword(auth, email, password);
+        if (result.user) {
+          setUser(result.user);
+          setAuthReady(true);
+          await syncUserDocument(result.user, true);
+          void fetchEntitlementOnce(result.user.uid);
+          return true;
+        }
+        return false;
+      } catch (error) {
+        const code = getFirebaseErrorCode(error);
+        console.error('Email Sign-In error:', code || error);
+        setAuthErrorCode(mapFirebaseAuthError(code));
+        return false;
+      } finally {
+        setIsSigningIn(false);
+      }
+    },
+    [fetchEntitlementOnce, syncUserDocument]
+  );
+
+  const registerWithEmail = useCallback(
+    async (emailInput: string, password: string): Promise<boolean> => {
+      const email = emailInput.trim();
+      if (!email) {
+        setAuthErrorCode('missing_email');
+        return false;
+      }
+      if (!password) {
+        setAuthErrorCode('missing_password');
+        return false;
+      }
+      if (password.length < 6) {
+        setAuthErrorCode('weak_password');
+        return false;
+      }
+
+      setAuthErrorCode(null);
+      setIsSigningIn(true);
+      try {
+        const result = await createUserWithEmailAndPassword(auth, email, password);
+        if (result.user) {
+          setUser(result.user);
+          setAuthReady(true);
+          await syncUserDocument(result.user, true);
+          void fetchEntitlementOnce(result.user.uid);
+          return true;
+        }
+        return false;
+      } catch (error) {
+        const code = getFirebaseErrorCode(error);
+        console.error('Email Sign-Up error:', code || error);
+        setAuthErrorCode(mapFirebaseAuthError(code));
+        return false;
+      } finally {
+        setIsSigningIn(false);
+      }
+    },
+    [fetchEntitlementOnce, syncUserDocument]
+  );
+
+  const sendPasswordReset = useCallback(async (emailInput: string): Promise<boolean> => {
+    const email = emailInput.trim();
+    if (!email) {
+      setAuthErrorCode('missing_email');
+      return false;
+    }
+
+    setAuthErrorCode(null);
+    setIsSigningIn(true);
+    try {
+      await sendPasswordResetEmail(auth, email);
+      return true;
+    } catch (error) {
+      const code = getFirebaseErrorCode(error);
+      console.error('Password reset error:', code || error);
+      setAuthErrorCode(mapFirebaseAuthError(code));
+      return false;
+    } finally {
+      setIsSigningIn(false);
+    }
+  }, []);
 
   const signOutUser = useCallback(async () => {
     setAuthErrorCode(null);
     try {
       await signOut(auth);
+      syncedUidRef.current = null;
       setUser(null);
       setIsFirebasePlus(false);
     } catch (error) {
@@ -184,6 +417,9 @@ export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({chi
       isSigningIn,
       authErrorCode,
       signInWithGoogle,
+      signInWithEmail,
+      registerWithEmail,
+      sendPasswordReset,
       signOutUser,
       refreshEntitlement,
       clearAuthError,
@@ -197,6 +433,9 @@ export const FirebaseAuthProvider: React.FC<{children: React.ReactNode}> = ({chi
       isSigningIn,
       authErrorCode,
       signInWithGoogle,
+      signInWithEmail,
+      registerWithEmail,
+      sendPasswordReset,
       signOutUser,
       refreshEntitlement,
       clearAuthError,

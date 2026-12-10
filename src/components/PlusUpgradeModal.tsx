@@ -21,6 +21,7 @@ import {STRIPE_CHECKOUT_URL, verifyVipCode} from '../utils/plusAccess';
 import {useFirebaseAuth} from '../context/FirebaseAuthContext';
 import {buildCrazyCamperUrl, getLocalizedTimeLabel, useI18n} from '../i18n';
 import {LEGAL_CONTENT, LegalTab} from '../i18n/legal';
+import {AuthForm} from './AuthForm';
 import {RecipeImage} from './RecipeImage';
 
 function detectInstalledAndroidOrTwa(): boolean {
@@ -76,9 +77,6 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
     user,
     isFirebasePlus,
     isCheckingEntitlement,
-    isSigningIn,
-    authErrorCode,
-    signInWithGoogle,
     signOutUser,
     refreshEntitlement,
     clearAuthError,
@@ -205,7 +203,7 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
                 </button>
               </div>
 
-              {user ? (
+              {user && (
                 <div className="pt-3 border-t border-[#e8decb] flex items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2.5 min-w-0">
                     {user.photoURL ? (
@@ -243,35 +241,6 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
                   >
                     <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{t.plusGoogleSignOutBtn}</span>
-                  </button>
-                </div>
-              ) : (
-                <div className="pt-3 border-t border-[#e8decb] space-y-2">
-                  <button
-                    type="button"
-                    disabled={isSigningIn}
-                    onClick={() => void signInWithGoogle()}
-                    className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-[#f8f5ee] border border-[#d6cbb4] hover:border-[#2d5a3c] px-4 py-2 text-xs sm:text-sm font-semibold text-[#1f2922] transition-colors disabled:opacity-60 cursor-pointer"
-                  >
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        fill="#4285F4"
-                        d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.45c-.28 1.48-1.12 2.74-2.38 3.58v2.97h3.85c2.25-2.07 3.57-5.13 3.57-8.58z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.97c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.28v3.07C3.25 21.3 7.31 24 12 24z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.25 14.3a7.17 7.17 0 0 1 0-4.6V6.63H1.28a12 12 0 0 0 0 10.74l3.97-3.07z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.7 1.28 6.63l3.97 3.07c.95-2.85 3.61-4.97 6.75-4.97z"
-                      />
-                    </svg>
-                    <span>{isSigningIn ? t.plusGoogleSigningIn : t.plusGoogleSignInBtn}</span>
                   </button>
                 </div>
               )}
@@ -427,7 +396,7 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
                       {t.plusAllAccessText}
                     </p>
                     <a
-                      href={buildCrazyCamperUrl('https://crazycamper.org/#all-access', lang)}
+                      href={buildCrazyCamperUrl('https://crazycamper.org', lang)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full min-h-[42px] inline-flex items-center justify-center rounded-xl bg-[#1b3022] hover:bg-[#2d5a3c] active:scale-[0.99] text-[#fdfbf7] px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors shadow-2xs"
@@ -438,39 +407,14 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
                 )}
               </div>
 
-              {/* Crazy Camper Account (Google Sign-In for All-Access Plus / Campsite Swe Plus) */}
-              <div className="pt-3 border-t border-[#e8decb] space-y-2.5">
+              {/* Crazy Camper Account (Google & Email Sign-In for All-Access Plus / Campsite Swe Plus) */}
+              <div className="pt-3 border-t border-[#e8decb] space-y-3">
                 <p className="text-xs font-semibold text-[#5c5342] text-center">
                   {t.plusGoogleHeading}
                 </p>
 
                 {!user ? (
-                  <button
-                    type="button"
-                    disabled={isSigningIn}
-                    onClick={() => void signInWithGoogle()}
-                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2.5 rounded-xl bg-white hover:bg-[#f8f5ee] border border-[#d6cbb4] hover:border-[#2d5a3c] px-4 py-2.5 text-sm font-semibold text-[#1f2922] transition-colors shadow-2xs disabled:opacity-60 cursor-pointer"
-                  >
-                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        fill="#4285F4"
-                        d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.45c-.28 1.48-1.12 2.74-2.38 3.58v2.97h3.85c2.25-2.07 3.57-5.13 3.57-8.58z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.97c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.28v3.07C3.25 21.3 7.31 24 12 24z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.25 14.3a7.17 7.17 0 0 1 0-4.6V6.63H1.28a12 12 0 0 0 0 10.74l3.97-3.07z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.7 1.28 6.63l3.97 3.07c.95-2.85 3.61-4.97 6.75-4.97z"
-                      />
-                    </svg>
-                    <span>{isSigningIn ? t.plusGoogleSigningIn : t.plusGoogleSignInBtn}</span>
-                  </button>
+                  <AuthForm compact />
                 ) : (
                   <div className="rounded-xl bg-[#f5f0e6] border border-[#e3d9c6] p-3 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0 text-xs">
@@ -511,12 +455,6 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
                       <span>{t.plusGoogleSignOutBtn}</span>
                     </button>
                   </div>
-                )}
-
-                {authErrorCode === 'signin_failed' && (
-                  <p role="alert" className="text-xs font-medium text-[#b91c1c] text-center">
-                    {t.plusGoogleAuthError}
-                  </p>
                 )}
               </div>
 

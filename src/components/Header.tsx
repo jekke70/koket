@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {Check, ChevronDown, Download, Grid2x2, LogOut} from 'lucide-react';
+import {Check, ChevronDown, Download, Grid2x2, LogIn, LogOut} from 'lucide-react';
 import {useFirebaseAuth} from '../context/FirebaseAuthContext';
 import {useI18n} from '../i18n';
 import {LanguageSwitcher} from './LanguageSwitcher';
@@ -10,28 +10,8 @@ interface HeaderProps {
   onInstallClick: () => void;
   onOpenAppsModal: () => void;
   onOpenPlusModal: () => void;
+  onOpenAuthModal: () => void;
 }
-
-const GoogleIcon: React.FC<{className?: string}> = ({className = 'w-4 h-4 shrink-0'}) => (
-  <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
-    <path
-      fill="#4285F4"
-      d="M23.49 12.27c0-.79-.07-1.55-.2-2.27H12v4.3h6.45c-.28 1.48-1.12 2.74-2.38 3.58v2.97h3.85c2.25-2.07 3.57-5.13 3.57-8.58z"
-    />
-    <path
-      fill="#34A853"
-      d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.85-2.97c-1.07.72-2.44 1.15-4.08 1.15-3.14 0-5.8-2.12-6.75-4.97H1.28v3.07C3.25 21.3 7.31 24 12 24z"
-    />
-    <path
-      fill="#FBBC05"
-      d="M5.25 14.3a7.17 7.17 0 0 1 0-4.6V6.63H1.28a12 12 0 0 0 0 10.74l3.97-3.07z"
-    />
-    <path
-      fill="#EA4335"
-      d="M12 4.73c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.7 1.28 6.63l3.97 3.07c.95-2.85 3.61-4.97 6.75-4.97z"
-    />
-  </svg>
-);
 
 export const Header: React.FC<HeaderProps> = ({
   isInstalled,
@@ -39,16 +19,10 @@ export const Header: React.FC<HeaderProps> = ({
   onInstallClick,
   onOpenAppsModal,
   onOpenPlusModal,
+  onOpenAuthModal,
 }) => {
   const {t} = useI18n();
-  const {
-    user,
-    isFirebasePlus,
-    isCheckingEntitlement,
-    isSigningIn,
-    signInWithGoogle,
-    signOutUser,
-  } = useFirebaseAuth();
+  const {user, isFirebasePlus, isCheckingEntitlement, signOutUser} = useFirebaseAuth();
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement>(null);
 
@@ -211,12 +185,11 @@ export const Header: React.FC<HeaderProps> = ({
           ) : (
             <button
               type="button"
-              disabled={isSigningIn}
-              onClick={() => void signInWithGoogle()}
-              className="min-h-[42px] inline-flex items-center gap-2 rounded-xl bg-[#fdfbf7] hover:bg-white active:scale-[0.98] border border-white/25 text-[#1b3022] px-3 py-2 text-xs sm:text-sm font-semibold transition-all shadow-sm whitespace-nowrap shrink-0 disabled:opacity-60 cursor-pointer"
+              onClick={onOpenAuthModal}
+              className="min-h-[42px] inline-flex items-center gap-2 rounded-xl bg-[#fdfbf7] hover:bg-white active:scale-[0.98] border border-white/25 text-[#1b3022] px-3 py-2 text-xs sm:text-sm font-semibold transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <GoogleIcon />
-              <span>{isSigningIn ? t.plusGoogleSigningIn : t.plusGoogleSignInBtn}</span>
+              <LogIn className="w-4 h-4 shrink-0 text-[#2d5a3c]" aria-hidden="true" />
+              <span>{t.headerSignInBtn}</span>
             </button>
           )}
 
