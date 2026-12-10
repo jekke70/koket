@@ -19,9 +19,33 @@ import {Recipe} from '../types';
 import {CATEGORY_META} from '../utils/recipeUtils';
 import {STRIPE_CHECKOUT_URL, verifyVipCode} from '../utils/plusAccess';
 import {useFirebaseAuth} from '../context/FirebaseAuthContext';
-import {getLocalizedTimeLabel, useI18n} from '../i18n';
+import {buildCrazyCamperUrl, getLocalizedTimeLabel, useI18n} from '../i18n';
 import {LEGAL_CONTENT, LegalTab} from '../i18n/legal';
 import {RecipeImage} from './RecipeImage';
+
+function detectInstalledAndroidOrTwa(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (window.sessionStorage.getItem('cc_twa_detected') === '1') {
+      return true;
+    }
+    const ref = document.referrer || '';
+    if (ref.startsWith('android-app://')) {
+      window.sessionStorage.setItem('cc_twa_detected', '1');
+      return true;
+    }
+    const ua = window.navigator.userAgent || '';
+    const isAndroid = /android/i.test(ua);
+    const isAndroidWebView = /;\s*wv\)/i.test(ua);
+    const isStandalone =
+      window.matchMedia?.('(display-mode: standalone)').matches ||
+      window.matchMedia?.('(display-mode: fullscreen)').matches ||
+      window.matchMedia?.('(display-mode: minimal-ui)').matches;
+    return isAndroid && (isStandalone || isAndroidWebView);
+  } catch {
+    return false;
+  }
+}
 
 interface PlusUpgradeModalProps {
   open: boolean;
@@ -62,6 +86,7 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
   const [showVipForm, setShowVipForm] = useState(false);
   const [vipInput, setVipInput] = useState('');
   const [vipError, setVipError] = useState<string | null>(null);
+  const [isAndroidTwa] = useState<boolean>(detectInstalledAndroidOrTwa);
 
   const stripeUrl = STRIPE_CHECKOUT_URL;
 
@@ -396,14 +421,21 @@ export const PlusUpgradeModal: React.FC<PlusUpgradeModalProps> = ({
                   </p>
                 )}
 
-                <a
-                  href={'https://' + 'crazycamper.org'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full min-h-[42px] inline-flex items-center justify-center rounded-xl bg-[#f5f0e6] hover:bg-[#ebe3d3] border border-[#ddd2bc] hover:border-[#c9b99c] px-3.5 py-2 text-xs font-semibold text-[#425046] hover:text-[#1b3022] transition-colors text-center leading-snug"
-                >
-                  {t.plusAllAccessBtn}
-                </a>
+                {!isPlusUnlocked && !isFirebasePlus && !isAndroidTwa && (
+                  <div className="rounded-xl bg-[#f5f0e6] border border-[#ddd2bc] p-3.5 space-y-2.5 text-center">
+                    <p className="text-xs sm:text-[13px] text-[#3a493e] leading-relaxed font-medium">
+                      {t.plusAllAccessText}
+                    </p>
+                    <a
+                      href={buildCrazyCamperUrl('https://crazycamper.org/#all-access', lang)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full min-h-[42px] inline-flex items-center justify-center rounded-xl bg-[#1b3022] hover:bg-[#2d5a3c] active:scale-[0.99] text-[#fdfbf7] px-4 py-2.5 text-xs sm:text-sm font-bold transition-colors shadow-2xs"
+                    >
+                      {t.plusAllAccessBtn}
+                    </a>
+                  </div>
+                )}
               </div>
 
               {/* Crazy Camper Account (Google Sign-In for All-Access Plus / Campsite Swe Plus) */}

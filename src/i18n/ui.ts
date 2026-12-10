@@ -191,6 +191,7 @@ export interface UIStrings {
   plusVipInvalid: string;
   plusReasonCustomRecipe: string;
   plusReasonPdfBook: string;
+  plusAllAccessText: string;
   plusAllAccessBtn: string;
   plusGoogleHeading: string;
   plusGoogleSignInBtn: string;
@@ -433,8 +434,9 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Ogiltig värdekod. Kontrollera stavningen och försök igen.',
     plusReasonCustomRecipe: '➕ Att spara egna familjerecept direkt i appen ingår i Campingköket Plus (49 kr engångsköp).',
     plusReasonPdfBook: '📖 Utskriftsvänlig Receptbok (Spara som PDF) för husbilen & husvagnen ingår i Campingköket Plus (49 kr engångsköp).',
-    plusAllAccessBtn:
-      'Ingår i Crazy Camper All-Access Plus (129 kr/år) – lås upp alla 20 appar på crazycamper.org ↗',
+    plusAllAccessText:
+      'Vill du låsa upp alla appar och spel i Crazy Camper-familjen? Ta del av vårt fördelaktiga paketpris med All-Access Plus och spara upp till 65 %!',
+    plusAllAccessBtn: 'Se paketpris på crazycamper.org ↗',
     plusGoogleHeading: 'Har du redan Crazy Camper All-Access Plus eller Campsite Swe Plus?',
     plusGoogleSignInBtn: 'Logga in med Google',
     plusGoogleSigningIn: 'Loggar in...',
@@ -672,8 +674,9 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Invalid voucher code. Please check the spelling and try again.',
     plusReasonCustomRecipe: '➕ Saving your own family recipes directly in the app is included in Camping Kitchen Plus (~4,99 € / 49 SEK one-time).',
     plusReasonPdfBook: '📖 The printable offline Recipe Book (Save as PDF) is included in Camping Kitchen Plus (~4,99 € / 49 SEK one-time).',
-    plusAllAccessBtn:
-      'Included in Crazy Camper All-Access Plus (129 SEK/yr) – unlock all 20 apps at crazycamper.org ↗',
+    plusAllAccessText:
+      'Want to unlock all apps and games in the Crazy Camper family? Get our great bundle deal with All-Access Plus and save up to 65%!',
+    plusAllAccessBtn: 'See bundle price at crazycamper.org ↗',
     plusGoogleHeading: 'Already have Crazy Camper All-Access Plus or Campsite Swe Plus?',
     plusGoogleSignInBtn: 'Sign in with Google',
     plusGoogleSigningIn: 'Signing in...',
@@ -911,8 +914,9 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Ungültiger Gutscheincode. Bitte prüfe die Schreibweise.',
     plusReasonCustomRecipe: '➕ Eigene Familienrezepte direkt in der App zu speichern ist in Campingküche Plus (~4,99 € / 49 SEK einmalig) enthalten.',
     plusReasonPdfBook: '📖 Das druckbare Offline-Rezeptbuch (PDF) ist in Campingküche Plus (~4,99 € / 49 SEK einmalig) enthalten.',
-    plusAllAccessBtn:
-      'Inklusive in Crazy Camper All-Access Plus (129 SEK/Jahr) – alle 20 Apps auf crazycamper.org freischalten ↗',
+    plusAllAccessText:
+      'Möchtest du alle Apps und Spiele der Crazy Camper-Familie freischalten? Sichere dir unseren attraktiven Paketpreis mit All-Access Plus und spare bis zu 65 %!',
+    plusAllAccessBtn: 'Paketpreis auf crazycamper.org ansehen ↗',
     plusGoogleHeading: 'Hast du bereits Crazy Camper All-Access Plus oder Campsite Swe Plus?',
     plusGoogleSignInBtn: 'Mit Google anmelden',
     plusGoogleSigningIn: 'Anmeldung läuft...',
@@ -1150,8 +1154,9 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Ongeldige waardecode. Controleer de spelling en probeer opnieuw.',
     plusReasonCustomRecipe: '➕ Eigen familierecepten direct in de app opslaan zit in Campingkeuken Plus (~4,99 € / 49 SEK eenmalig).',
     plusReasonPdfBook: '📖 Het printbare offline Receptenboek (PDF) zit in Campingkeuken Plus (~4,99 € / 49 SEK eenmalig).',
-    plusAllAccessBtn:
-      'Inbegrepen bij Crazy Camper All-Access Plus (129 SEK/jaar) – ontgrendel alle 20 apps op crazycamper.org ↗',
+    plusAllAccessText:
+      'Wil je alle apps en games in de Crazy Camper-familie ontgrendelen? Profiteer van onze voordelige bundelprijs met All-Access Plus en bespaar tot 65%!',
+    plusAllAccessBtn: 'Bekijk bundelprijs op crazycamper.org ↗',
     plusGoogleHeading: 'Heb je al Crazy Camper All-Access Plus of Campsite Swe Plus?',
     plusGoogleSignInBtn: 'Inloggen met Google',
     plusGoogleSigningIn: 'Bezig met inloggen...',
@@ -1389,8 +1394,9 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Code invalide. Vérifiez l’orthographe et réessayez.',
     plusReasonCustomRecipe: '➕ L’enregistrement de vos propres recettes familiales est inclus dans Cuisine Camping Plus (~4,99 € / 49 SEK achat unique).',
     plusReasonPdfBook: '📖 Le livre de recettes imprimable (PDF) est inclus dans Cuisine Camping Plus (~4,99 € / 49 SEK achat unique).',
-    plusAllAccessBtn:
-      'Inclus dans Crazy Camper All-Access Plus (129 SEK/an) – débloquez les 20 apps sur crazycamper.org ↗',
+    plusAllAccessText:
+      'Vous souhaitez débloquer toutes les apps et tous les jeux de la famille Crazy Camper ? Profitez de notre tarif groupé avantageux avec All-Access Plus et économisez jusqu’à 65 % !',
+    plusAllAccessBtn: 'Voir le tarif groupé sur crazycamper.org ↗',
     plusGoogleHeading: 'Vous avez déjà Crazy Camper All-Access Plus ou Campsite Swe Plus ?',
     plusGoogleSignInBtn: 'Se connecter avec Google',
     plusGoogleSigningIn: 'Connexion...',
@@ -1628,8 +1634,9 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Codice non valido. Controlla e riprova.',
     plusReasonCustomRecipe: '➕ Salvare le tue ricette di famiglia nell’app è incluso in Cucina da Campeggio Plus (~4,99 € / 49 SEK una tantum).',
     plusReasonPdfBook: '📖 Il Ricettario stampabile offline (PDF) è incluso in Cucina da Campeggio Plus (~4,99 € / 49 SEK una tantum).',
-    plusAllAccessBtn:
-      'Incluso in Crazy Camper All-Access Plus (129 SEK/anno) – sblocca tutte le 20 app su crazycamper.org ↗',
+    plusAllAccessText:
+      'Vuoi sbloccare tutte le app e i giochi della famiglia Crazy Camper? Approfitta del nostro vantaggioso prezzo pacchetto con All-Access Plus e risparmia fino al 65%!',
+    plusAllAccessBtn: 'Vedi il prezzo pacchetto su crazycamper.org ↗',
     plusGoogleHeading: 'Hai già Crazy Camper All-Access Plus o Campsite Swe Plus?',
     plusGoogleSignInBtn: 'Accedi con Google',
     plusGoogleSigningIn: 'Accesso in corso...',
@@ -1867,8 +1874,9 @@ export const UI_STRINGS: Record<LangCode, UIStrings> = {
     plusVipInvalid: 'Código no válido. Revisa cómo está escrito e inténtalo de nuevo.',
     plusReasonCustomRecipe: '➕ Guardar tus propias recetas familiares en la app está incluido en Cocina Camper Plus (~4,99 € / 49 SEK pago único).',
     plusReasonPdfBook: '📖 El Recetario imprimible sin conexión (PDF) está incluido en Cocina Camper Plus (~4,99 € / 49 SEK pago único).',
-    plusAllAccessBtn:
-      'Incluido en Crazy Camper All-Access Plus (129 SEK/año) – desbloquea las 20 apps en crazycamper.org ↗',
+    plusAllAccessText:
+      '¿Quieres desbloquear todas las apps y juegos de la familia Crazy Camper? ¡Aprovecha nuestro ventajoso precio de paquete con All-Access Plus y ahorra hasta un 65 %!',
+    plusAllAccessBtn: 'Ver precio del paquete en crazycamper.org ↗',
     plusGoogleHeading: '¿Ya tienes Crazy Camper All-Access Plus o Campsite Swe Plus?',
     plusGoogleSignInBtn: 'Iniciar sesión con Google',
     plusGoogleSigningIn: 'Iniciando sesión...',
